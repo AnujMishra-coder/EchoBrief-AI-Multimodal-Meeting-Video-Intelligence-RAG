@@ -1,6 +1,8 @@
 .env
-.streamlit/secrets.toml
-venv/
+.venv/
 __pycache__/
-*.pyc
-
+downloades/
+vector_db/
+uv.lock
+*.wav
+*.mp3

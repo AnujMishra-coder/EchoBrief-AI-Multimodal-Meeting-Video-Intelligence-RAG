@@ -1,53 +1,95 @@
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
-from core.analyzer import _call_groq
+import os
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.runnables import RunnableLambda, RunnablePassthrough
+from core.vector_store import build_vector_store, load_vector_store, get_retriever 
+
+import os
+from langchain_groq import ChatGroq
+
+def get_llm():
+    return ChatGroq(
+        model="openai/gpt-oss-120b",
+        api_key=os.getenv("GROQ_API_KEY"),
+        temperature=0.3
+    )
+
+def format_docs(docs):
+    return "\n\n".join([doc.page_content for doc in docs])
+
+def build_rag_chain(transcript:str):
+
+    vector_store = build_vector_store(transcript)
+
+    retriever = get_retriever(vector_store, k = 4)
+
+    llm = get_llm()
+
+    propmt = ChatPromptTemplate.from_messages(
+        [
+        (
+            "system",
+            """You are an expert meeting assistant. Answer the user's question 
+based ONLY on the meeting transcript context provided below.
+
+If the answer is not found in the context, say: 
+"I could not find this information in the meeting transcript."
+
+Always be concise and precise. If quoting someone, mention it clearly.
+
+Context from meeting transcript:
+{context}""",
+        ),
+        ("human", "{question}"),
+    ]
+    )
+
+    rag_chain = (
+        {"context": retriever | RunnableLambda(format_docs),
+        "question": RunnablePassthrough()}
+        | propmt | llm | StrOutputParser()
+    )
+
+    return rag_chain
 
 
-class MeetingRAGAssistant:
-    def __init__(self, transcript: str):
-        clean_text = (transcript or "").strip()
-        splitter = RecursiveCharacterTextSplitter(chunk_size=600, chunk_overlap=80)
-        self.chunks = splitter.split_text(clean_text) or ([clean_text] if clean_text else [""])
-        self.vectorizer = TfidfVectorizer(stop_words="english")
-        self._has_vocab = False
+def load_rag_chain():
+    vector_store = load_vector_store()
+    retriver = get_retriever()
 
-        try:
-            self.matrix = self.vectorizer.fit_transform(self.chunks)
-            self._has_vocab = True
-        except ValueError:
-            self.matrix = None
+    llm = get_llm()
+    prompt = ChatPromptTemplate.from_messages([
+        (
+            "system",
+            """You are an expert meeting assistant. Answer the user's question 
+based ONLY on the meeting transcript context provided below.
 
-    def invoke(self, question: str) -> str:
-        if not question or not question.strip():
-            return "Please enter a question about the meeting."
+If the answer is not found in the context, say: 
+"I could not find this information in the meeting transcript."
 
-        if self._has_vocab and self.matrix is not None:
-            q_vec = self.vectorizer.transform([question])
-            scores = cosine_similarity(q_vec, self.matrix).flatten()
-            ranked = sorted(
-                ((idx, float(score)) for idx, score in enumerate(scores) if score > 0),
-                key=lambda item: item[1],
-                reverse=True,
-            )[:4]
-            context = "\n\n".join(self.chunks[idx] for idx, _ in ranked) or "\n\n".join(self.chunks[:4])
-        else:
-            context = "\n\n".join(self.chunks[:4])
+Always be concise and precise. If quoting someone, mention it clearly.
 
-        system_prompt = (
-            "You are an expert meeting assistant. Answer the user's question "
-            "based ONLY on the meeting transcript context provided below.\n\n"
-            "If the answer is not found in the context, say:\n"
-            '"I could not find this information in the meeting transcript."\n\n'
-            "Always be concise and precise. If quoting someone, mention it clearly.\n\n"
-            f"Context from meeting transcript:\n{context}"
-        )
+Context from meeting transcript:
+{context}""",
+        ),
+        ("human", "{question}"),
+    ])
 
-        try:
-            return _call_groq(system_prompt, question.strip(), temperature=0.3)
-        except Exception as exc:
-            return f"Unable to answer right now due to an API error: {exc}"
+    rag_chain = (
+        {
+            "context":  retriver| RunnableLambda(format_docs),
+            "question": RunnablePassthrough(),
+        }
+        | prompt
+        | llm
+        | StrOutputParser()
+    )
+
+    return rag_chain
 
 
-def build_rag_chain(transcript: str) -> MeetingRAGAssistant:
-    return MeetingRAGAssistant(transcript)
+def ask_question(rag_chain, question:str) -> str:
+    print(f"Question : {question}")
+    answer = rag_chain.invoke(question)
+    print(f"answer :{answer}")
+    return answer
