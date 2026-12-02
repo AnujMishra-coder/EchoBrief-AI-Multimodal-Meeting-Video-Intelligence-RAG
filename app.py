@@ -1,15 +1,25 @@
-import streamlit as st
 import os
 import tempfile
 import time
+import streamlit as st
 from dotenv import load_dotenv
-from utils.audio_processor import process_input
+from utils.audio_processor import process_input, get_youtube_transcript
 from core.transcriber import transcribe_all
 from core.summarizer import summarize, generate_title
 from core.extractor import extract_action_items, extract_key_decisions, extract_questions
 from core.rag_engine import build_rag_chain, ask_question
 
 load_dotenv()
+
+SAMPLE_TRANSCRIPT = """
+Priya: Good morning everyone. Let's review our Q4 product launch timeline.
+Rohan: The new checkout API is passing all integration tests. I'll deploy it to staging by Thursday evening.
+Priya: Great. We decided to drop the legacy CSV export feature for v1 so we don't delay the release.
+Ananya: Agreed. I'll update the onboarding docs and publish the release notes by Friday 5 PM.
+Rohan: One open question—do we have final approval from legal on the updated data retention policy?
+Priya: Not yet. I'll follow up with legal tomorrow morning. Also, we still need to decide whether to enable EU region failover before launch or in the January sprint.
+Ananya: Sounds good. Let's sync again Monday at 10 AM to confirm go-live readiness.
+"""
 
 # ─── Page Config ────────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -338,7 +348,10 @@ with st.sidebar:
     st.markdown("---")
 
     st.markdown('<span class="badge badge-purple">Input</span>', unsafe_allow_html=True)
-    input_mode = st.radio("Source Type", ["Upload File", "YouTube URL"], horizontal=True)
+    input_mode = st.radio(
+        "Source Type",
+        ["Upload File", "YouTube URL", "Sample Meeting"],
+    )
     uploaded_file = None
     source = ""
 
@@ -347,10 +360,13 @@ with st.sidebar:
             "Upload Audio/Video",
             type=["mp3", "wav", "mp4", "m4a"],
         )
-    else:
+        language = st.selectbox("Language", ["english", "hinglish"], index=0)
+    elif input_mode == "YouTube URL":
         source = st.text_input("YouTube URL", placeholder="https://youtube.com/watch?v=...")
-
-    language = st.selectbox("Language", ["english", "hinglish"], index=0)
+        language = "english"
+    else:
+        st.caption("Uses a preloaded product launch meeting transcript so you can test summarization, extraction, and RAG chat instantly.")
+        language = "english"
 
     run_btn = st.button("⚡  Analyse", use_container_width=True)
 
@@ -366,6 +382,12 @@ with st.sidebar:
             ("rag",        "🧠", "RAG Engine"),
         ]:
             render_step_bar(label, step, icon)
+
+# ─── Main Area ──────────────────────────────────────────────────────────────────
+st.markdown('<div class="hero-title">AI Video Assistant</div>', unsafe_allow_html=True)
+st.markdown('<div class="hero-sub">Transcribe · Summarise · Chat with your meetings</div>', unsafe_allow_html=True)
+st.markdown("---")
+
 # ── Run Pipeline ────────────────────────────────────────────────────────────────
 if run_btn:
     if input_mode == "Upload File" and uploaded_file is None:
@@ -388,22 +410,30 @@ if run_btn:
             with progress_placeholder.container():
                 st.info("⚙️ Pipeline running — see sidebar for live status…")
 
-            if uploaded_file is not None:
+            if input_mode == "Upload File":
                 suffix = os.path.splitext(uploaded_file.name)[1]
                 with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
                     tmp.write(uploaded_file.read())
                     temp_path = tmp.name
-                source_to_process = temp_path
+
+                update_step("audio", "active")
+                chunks = process_input(temp_path)
+                update_step("audio", "done")
+
+                update_step("transcript", "active")
+                transcript = transcribe_all(chunks, language)
+                update_step("transcript", "done")
+
+            elif input_mode == "YouTube URL":
+                update_step("audio", "done")
+                update_step("transcript", "active")
+                transcript = get_youtube_transcript(source.strip())
+                update_step("transcript", "done")
+
             else:
-                source_to_process = source.strip()
-
-            update_step("audio", "active")
-            chunks = process_input(source_to_process)
-            update_step("audio", "done")
-
-            update_step("transcript", "active")
-            transcript = transcribe_all(chunks, language)
-            update_step("transcript", "done")
+                update_step("audio", "done")
+                update_step("transcript", "done")
+                transcript = SAMPLE_TRANSCRIPT.strip()
 
             update_step("title", "active")
             title = generate_title(transcript)
@@ -557,7 +587,7 @@ else:
             Ready to Analyse
         </div>
         <div style="color:var(--text-muted);font-size:0.85rem;max-width:380px;line-height:1.7">
-            Paste a YouTube URL or local file path in the sidebar, choose your language, and hit <strong>Analyse</strong> to get started.
+            Upload an audio/video file, paste a YouTube URL, or select <strong>Sample Meeting</strong> in the sidebar and hit <strong>Analyse</strong>.
         </div>
         <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
             <span class="badge badge-purple">Transcription</span>
