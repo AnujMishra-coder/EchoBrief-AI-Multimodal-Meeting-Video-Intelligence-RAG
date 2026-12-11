@@ -1058,34 +1058,30 @@ if st.session_state.result:
 
 # ── Empty State ─────────────────────────────────────────────────────────────────
 else:
-    st.markdown("""
-    <div class="empty-hero">
-        <div class="empty-orb">🎬</div>
-        <div style="font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:0.55rem">
-            Ready to Decode Your Next Meeting
-        </div>
-        <div style="color:var(--text-muted);font-size:0.92rem;max-width:480px;margin:0 auto;line-height:1.7">
-            Upload an audio or video file, paste a YouTube link, or try the <strong style="color:var(--text)">Sample Meeting</strong> from the sidebar to see the full pipeline in action.
-        </div>
-
-        <div class="feature-grid">
-            <div class="card card-purple">
-                <div class="card-title"><span class="card-icon">🎙️</span> Smart Transcription</div>
-                <div class="card-content" style="font-size:0.84rem">
-                    Supports MP3, WAV, MP4, M4A, YouTube links, and English / Hinglish speech.
-                </div>
-            </div>
-            <div class="card card-green">
-                <div class="card-title"><span class="card-icon">✨</span> Structured Extraction</div>
-                <div class="card-content" style="font-size:0.84rem">
-                    Automatically separates executive summaries, action items, decisions, and open questions.
-                </div>
-            </div>
-            <div class="card card-cyan">
-                <div class="card-title"><span class="card-icon">🧠</span> Conversational RAG</div>
-                <div class="card-content" style="font-size:0.84rem">
-                    Chat directly with your transcript to verify owners, dates, or draft follow-up emails.
-                </div>
-            </div>
-        </div>
-    </div>""", unsafe_allow_html=True)
+    st.markdown(
+        '<div class="empty-hero">'
+        '<div class="empty-orb">🎬</div>'
+        '<div style="font-family:\'Syne\',sans-serif;font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:0.55rem">'
+        'Ready to Decode Your Next Meeting'
+        '</div>'
+        '<div style="color:var(--text-muted);font-size:0.92rem;max-width:480px;margin:0 auto;line-height:1.7">'
+        'Upload an audio or video file, paste a YouTube link, or try the '
+        '<strong style="color:var(--text)">Sample Meeting</strong> from the sidebar to see the full pipeline in action.'
+        '</div>'
+        '<div class="feature-grid">'
+        '<div class="card card-purple">'
+        '<div class="card-title"><span class="card-icon">🎙️</span> Smart Transcription</div>'
+        '<div class="card-content" style="font-size:0.84rem">Supports MP3, WAV, MP4, M4A, YouTube links, and English / Hinglish speech.</div>'
+        '</div>'
+        '<div class="card card-green">'
+        '<div class="card-title"><span class="card-icon">✨</span> Structured Extraction</div>'
+        '<div class="card-content" style="font-size:0.84rem">Automatically separates executive summaries, action items, decisions, and open questions.</div>'
+        '</div>'
+        '<div class="card card-cyan">'
+        '<div class="card-title"><span class="card-icon">🧠</span> Conversational RAG</div>'
+        '<div class="card-content" style="font-size:0.84rem">Chat directly with your transcript to verify owners, dates, or draft follow-up emails.</div>'
+        '</div>'
+        '</div>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
