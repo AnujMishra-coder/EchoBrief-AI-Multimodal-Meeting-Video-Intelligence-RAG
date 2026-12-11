@@ -61,27 +61,24 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-/* ── Root Variables ── */
 :root {
     --bg: #07070d;
-    --surface: rgba(17, 17, 27, 0.72);
-    --surface-solid: #11111b;
-    --surface-2: rgba(26, 26, 40, 0.85);
+    --surface: rgba(17, 17, 27, 0.76);
+    --surface-2: rgba(25, 25, 39, 0.88);
     --border: rgba(255, 255, 255, 0.08);
-    --border-bright: rgba(159, 103, 255, 0.45);
+    --border-bright: rgba(167, 139, 250, 0.45);
     --accent: #7c3aed;
     --accent-glow: #a78bfa;
     --accent-2: #06b6d4;
     --accent-3: #f472b6;
-    --text: #f1f5f9;
+    --text: #f8fafc;
     --text-soft: #cbd5e1;
     --text-muted: #7c85a6;
     --success: #10b981;
     --warning: #f59e0b;
-    --danger: #f43f5e;
 }
 
-/* ── Global Reset ── */
+/* ── Global Reset & Ambient Backdrop ── */
 html, body, [class*="css"] {
     font-family: 'Plus Jakarta Sans', sans-serif;
     background-color: var(--bg) !important;
@@ -94,54 +91,53 @@ html, body, [class*="css"] {
 }
 
 header[data-testid="stHeader"] {
-    background: rgba(7, 7, 13, 0.65) !important;
+    background: rgba(7, 7, 13, 0.68) !important;
     backdrop-filter: blur(12px);
 }
 
-/* Subtle dot grid overlay */
 .stApp::before {
     content: '';
     position: fixed;
     inset: 0;
-    background-image: radial-gradient(rgba(167, 139, 250, 0.12) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(167, 139, 250, 0.11) 1px, transparent 1px);
     background-size: 28px 28px;
     pointer-events: none;
     z-index: 0;
 }
 
-/* Ambient aurora glow */
 .stApp::after {
     content: '';
     position: fixed;
-    top: -15%;
-    left: 15%;
-    width: 70vw;
+    top: -18%;
+    left: 12%;
+    width: 76vw;
     height: 55vh;
     background:
         radial-gradient(circle at 25% 40%, rgba(124, 58, 237, 0.16), transparent 55%),
         radial-gradient(circle at 75% 30%, rgba(6, 182, 212, 0.12), transparent 55%),
-        radial-gradient(circle at 50% 80%, rgba(244, 114, 182, 0.07), transparent 55%);
-    filter: blur(60px);
+        radial-gradient(circle at 50% 80%, rgba(244, 114, 182, 0.06), transparent 55%);
+    filter: blur(64px);
     pointer-events: none;
     z-index: 0;
-    animation: auroraFloat 14s ease-in-out infinite alternate;
+    animation: auroraFloat 16s ease-in-out infinite alternate;
 }
 
 @keyframes auroraFloat {
     0%   { transform: translate(0px, 0px) scale(1); }
-    100% { transform: translate(24px, 18px) scale(1.06); }
+    100% { transform: translate(22px, 16px) scale(1.05); }
 }
 
 .block-container {
     position: relative;
     z-index: 1;
-    padding-top: 4.4rem !important;
-    max-width: 1380px;
+    padding-top: 4.2rem !important;
+    padding-bottom: 2.5rem !important;
+    max-width: 1400px;
 }
 
 /* ── Sidebar ── */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, rgba(14, 14, 24, 0.96) 0%, rgba(10, 10, 18, 0.98) 100%) !important;
+    background: linear-gradient(180deg, rgba(14, 14, 24, 0.97) 0%, rgba(9, 9, 16, 0.99) 100%) !important;
     border-right: 1px solid var(--border) !important;
     backdrop-filter: blur(20px);
 }
@@ -150,32 +146,72 @@ header[data-testid="stHeader"] {
     color: var(--text) !important;
 }
 
-/* ── Headings ── */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+    margin-bottom: 0.25rem;
+}
+
+.sidebar-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.34), rgba(6, 182, 212, 0.24));
+    border: 1px solid rgba(167, 139, 250, 0.44);
+    box-shadow: 0 0 18px rgba(124, 58, 237, 0.26);
+}
+
+.sidebar-footer {
+    margin-top: 1.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted) !important;
+    letter-spacing: 0.06em;
+}
+
+/* ── Typography ── */
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Syne', sans-serif !important;
     color: var(--text) !important;
     letter-spacing: -0.02em;
 }
 
-/* ── Hero & Brand Lockup ── */
-.hero-wrap {
-    margin-bottom: 1.4rem;
+.brand-gradient {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    background: linear-gradient(120deg, #ffffff 10%, #c4b5fd 52%, #22d3ee 95%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── Landing Hero ── */
+.landing-hero {
+    text-align: center;
+    padding: 1.6rem 1rem 1.2rem;
 }
 
 .hero-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.3rem 0.78rem;
+    padding: 0.32rem 0.85rem;
     border-radius: 999px;
     background: rgba(124, 58, 237, 0.14);
-    border: 1px solid rgba(167, 139, 250, 0.3);
+    border: 1px solid rgba(167, 139, 250, 0.32);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.68rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--accent-glow);
-    margin-bottom: 0.8rem;
+    margin-bottom: 1.15rem;
 }
 
 .hero-pill-dot {
@@ -187,62 +223,99 @@ h1, h2, h3, h4, h5, h6 {
     animation: pulse 2s infinite;
 }
 
-.brand-row {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.brand-logo {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    flex-shrink: 0;
+.hero-orb {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1.15rem;
+    border-radius: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.32), rgba(6, 182, 212, 0.25));
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(6, 182, 212, 0.24));
     border: 1px solid rgba(167, 139, 250, 0.45);
-    box-shadow: 0 0 28px rgba(124, 58, 237, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 42px rgba(124, 58, 237, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
-.sidebar-brand {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin-bottom: 0.25rem;
-}
-
-.sidebar-logo {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.32), rgba(6, 182, 212, 0.24));
-    border: 1px solid rgba(167, 139, 250, 0.42);
-    box-shadow: 0 0 18px rgba(124, 58, 237, 0.25);
-}
-
-.hero-title {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-    font-weight: 800;
+.hero-title-lg {
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
     line-height: 1.06;
     margin: 0;
-    background: linear-gradient(120deg, #ffffff 10%, #c4b5fd 50%, #22d3ee 95%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
 }
 
-.hero-sub {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.94rem;
+.hero-sub-lg {
+    font-size: 1rem;
     color: var(--text-muted);
-    margin-top: 0.35rem;
+    max-width: 560px;
+    margin: 0.7rem auto 0;
+    line-height: 1.65;
+}
+
+/* Workflow Strip */
+.workflow-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 960px;
+    margin: 1.6rem auto 0;
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+    .workflow-strip { grid-template-columns: 1fr; }
+}
+
+.step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent-2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.45rem;
+}
+
+/* ── Session Command Bar (Active Workspace Top) ── */
+.session-banner {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.16) 0%, rgba(17, 17, 27, 0.88) 55%, rgba(6, 182, 212, 0.12) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    border-radius: 18px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.15rem;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.session-top-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.session-title-text {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 0.75rem 0;
+    line-height: 1.25;
+}
+
+.meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.meta-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.71rem;
+    color: var(--text-soft);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 999px;
+    padding: 0.22rem 0.7rem;
 }
 
 /* ── Glass Cards ── */
@@ -252,23 +325,23 @@ h1, h2, h3, h4, h5, h6 {
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 1.35rem 1.45rem;
+    padding: 1.3rem 1.45rem;
     margin-bottom: 1rem;
     position: relative;
     overflow: hidden;
     box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.35),
+        0 10px 30px rgba(0, 0, 0, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .card:hover {
     transform: translateY(-2px);
-    border-color: rgba(167, 139, 250, 0.35);
+    border-color: rgba(167, 139, 250, 0.34);
     box-shadow:
-        0 16px 40px rgba(0, 0, 0, 0.45),
-        0 0 24px rgba(124, 58, 237, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        0 16px 38px rgba(0, 0, 0, 0.44),
+        0 0 22px rgba(124, 58, 237, 0.11),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 .card::before {
@@ -289,12 +362,12 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.8rem;
 }
 
 .card-title {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -311,7 +384,7 @@ h1, h2, h3, h4, h5, h6 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -323,12 +396,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .card-content ul {
-    margin: 0.35rem 0 0 0;
+    margin: 0.3rem 0 0 0;
     padding-left: 1.15rem;
 }
 
 .card-content li {
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.42rem;
 }
 
 .card-content li::marker {
@@ -340,52 +413,15 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
 }
 
-/* ── Session Banner ── */
-.session-banner {
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.16) 0%, rgba(17, 17, 27, 0.85) 55%, rgba(6, 182, 212, 0.12) 100%);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(167, 139, 250, 0.28);
-    border-radius: 18px;
-    padding: 1.35rem 1.65rem;
-    margin-bottom: 1.25rem;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.session-title-text {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(1.25rem, 2.3vw, 1.75rem);
-    font-weight: 700;
-    color: #ffffff;
-    margin: 0.35rem 0 0.85rem 0;
-    line-height: 1.25;
-}
-
-.meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    align-items: center;
-}
-
-.meta-pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--text-soft);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 999px;
-    padding: 0.24rem 0.72rem;
-}
-
 /* ── Badges ── */
 .badge {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.24rem 0.7rem;
+    padding: 0.22rem 0.68rem;
     border-radius: 999px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
+    font-size: 0.64rem;
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -396,14 +432,14 @@ h1, h2, h3, h4, h5, h6 {
 .badge-green  { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
 .badge-amber  { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
 
-/* ── Native Chat Panel Polish ── */
+/* ── Chat Copilot Panel ── */
 .chat-panel-header {
     background: var(--surface);
     backdrop-filter: blur(18px);
     border: 1px solid rgba(6, 182, 212, 0.28);
-    border-radius: 16px;
-    padding: 1rem 1.25rem;
-    margin-bottom: 0.75rem;
+    border-radius: 14px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 0.65rem;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -419,37 +455,35 @@ h1, h2, h3, h4, h5, h6 {
     background: linear-gradient(90deg, #06b6d4, #8b5cf6);
 }
 
-/* Fixed-height scrollable chat container */
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background: rgba(12, 12, 21, 0.78) !important;
+    background: rgba(11, 11, 20, 0.8) !important;
     border: 1px solid var(--border) !important;
     border-radius: 16px !important;
     backdrop-filter: blur(16px);
 }
 
-/* Native st.chat_message bubbles */
 [data-testid="stChatMessage"] {
     background: rgba(255, 255, 255, 0.035) !important;
     border: 1px solid rgba(255, 255, 255, 0.07) !important;
     border-radius: 14px !important;
-    padding: 0.75rem 0.95rem !important;
+    padding: 0.72rem 0.95rem !important;
     margin-bottom: 0.5rem !important;
 }
 
 [data-testid="stChatMessage"] p {
-    font-size: 0.88rem !important;
-    line-height: 1.6 !important;
+    font-size: 0.875rem !important;
+    line-height: 1.62 !important;
     color: var(--text-soft) !important;
 }
 
-/* Inline st.chat_input */
 [data-testid="stChatInput"] {
     background: transparent !important;
+    margin-top: 0.35rem;
 }
 
 [data-testid="stChatInput"] > div {
     background: var(--surface-2) !important;
-    border: 1px solid rgba(167, 139, 250, 0.3) !important;
+    border: 1px solid rgba(167, 139, 250, 0.32) !important;
     border-radius: 12px !important;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
 }
@@ -460,7 +494,7 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 0.88rem !important;
 }
 
-/* Expander (Full Transcript) */
+/* ── Expander (Full Transcript) ── */
 [data-testid="stExpander"] {
     background: var(--surface) !important;
     border: 1px solid var(--border) !important;
@@ -470,8 +504,8 @@ h1, h2, h3, h4, h5, h6 {
 
 [data-testid="stExpander"] summary {
     font-family: 'JetBrains Mono', monospace !important;
-    font-size: 0.78rem !important;
-    letter-spacing: 0.08em;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text-soft) !important;
     padding: 0.9rem 1.25rem !important;
@@ -500,7 +534,6 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: 12px !important;
 }
 
-/* Primary Buttons */
 .stButton > button {
     background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #0891b2 100%) !important;
     background-size: 160% 160% !important;
@@ -509,11 +542,11 @@ h1, h2, h3, h4, h5, h6 {
     border-radius: 10px !important;
     font-family: 'Syne', sans-serif !important;
     font-weight: 700 !important;
-    font-size: 0.85rem !important;
-    letter-spacing: 0.06em !important;
-    padding: 0.62rem 1.35rem !important;
+    font-size: 0.84rem !important;
+    letter-spacing: 0.05em !important;
+    padding: 0.6rem 1.25rem !important;
     text-transform: uppercase !important;
-    transition: all 0.25s ease !important;
+    transition: all 0.24s ease !important;
     box-shadow: 0 6px 20px rgba(124, 58, 237, 0.32) !important;
 }
 
@@ -523,10 +556,9 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 10px 28px rgba(124, 58, 237, 0.5) !important;
 }
 
-/* Secondary & Download Buttons */
 .stButton > button[kind="secondary"],
 .stDownloadButton > button {
-    background: rgba(26, 26, 40, 0.85) !important;
+    background: rgba(24, 24, 38, 0.88) !important;
     border: 1px solid var(--border) !important;
     color: var(--text-soft) !important;
     font-family: 'Plus Jakarta Sans', sans-serif !important;
@@ -536,8 +568,7 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: 0.01em !important;
     box-shadow: none !important;
     border-radius: 10px !important;
-    padding: 0.45rem 0.9rem !important;
-    text-align: left !important;
+    padding: 0.48rem 0.9rem !important;
 }
 
 .stButton > button[kind="secondary"]:hover,
@@ -553,12 +584,12 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.58rem 0.85rem;
+    padding: 0.54rem 0.82rem;
     background: rgba(255, 255, 255, 0.03);
     border-radius: 10px;
-    margin: 0.38rem 0;
+    margin: 0.35rem 0;
     border: 1px solid var(--border);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     transition: border-color 0.2s, background 0.2s;
 }
 
@@ -574,7 +605,7 @@ h1, h2, h3, h4, h5, h6 {
 .status-left {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.55rem;
 }
 
 .status-dot {
@@ -595,13 +626,13 @@ h1, h2, h3, h4, h5, h6 {
 .stepper-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 0.7rem;
-    margin-top: 0.9rem;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
 }
 
 /* ── Transcript Box ── */
 .transcript-box {
-    background: rgba(10, 10, 18, 0.8);
+    background: rgba(10, 10, 18, 0.82);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 1.25rem;
@@ -619,49 +650,15 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
 }
 
-/* ── Empty State Feature Grid ── */
-.empty-hero {
-    text-align: center;
-    padding: 2.6rem 1.5rem 2rem;
-}
-
-.empty-orb {
-    width: 78px;
-    height: 78px;
-    margin: 0 auto 1.25rem;
-    border-radius: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(6, 182, 212, 0.22));
-    border: 1px solid rgba(167, 139, 250, 0.4);
-    box-shadow: 0 0 40px rgba(124, 58, 237, 0.28);
-}
-
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    max-width: 920px;
-    margin: 2rem auto 0;
-    text-align: left;
-}
-
-@media (max-width: 768px) {
-    .feature-grid { grid-template-columns: 1fr; }
-}
-
-/* ── Misc Overrides ── */
 hr {
     border: none !important;
     border-top: 1px solid var(--border) !important;
-    margin: 1.5rem 0 !important;
+    margin: 1.25rem 0 !important;
 }
 
 [data-testid="stMarkdownContainer"] p { color: var(--text-soft) !important; }
 label { color: var(--text-muted) !important; font-size: 0.8rem !important; }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 99px; }
@@ -673,7 +670,6 @@ label { color: var(--text-muted) !important; font-size: 0.8rem !important; }
 for key, default in {
     "result": None,
     "chat_history": [],
-    "processing": False,
     "pipeline_done": False,
     "pipeline_steps": {},
 }.items():
@@ -683,7 +679,7 @@ for key, default in {
 
 # ─── Helpers ────────────────────────────────────────────────────────────────────
 def format_card_html(text: str) -> str:
-    """Safely convert plain text / simple markdown bullets & bold into clean HTML."""
+    """Safely convert plain text / markdown bullets & bold into clean HTML."""
     if not text:
         return '<span style="color:var(--text-muted)">None detected.</span>'
     escaped = html.escape(str(text).strip())
@@ -716,7 +712,7 @@ def format_card_html(text: str) -> str:
 
 
 def format_transcript_html(text: str) -> str:
-    """Highlight speaker prefixes like 'Priya:' and keep line breaks safe in HTML."""
+    """Highlight speaker prefixes like 'Priya:' and preserve line breaks safely."""
     escaped = html.escape(text.strip())
     highlighted = re.sub(
         r"(?m)^([A-Za-z][A-Za-z0-9 _.-]{0,24}:)",
@@ -726,10 +722,15 @@ def format_transcript_html(text: str) -> str:
     return highlighted.replace("\n", "<br>")
 
 
+def count_speakers(text: str) -> int:
+    speakers = re.findall(r"(?m)^([A-Za-z][A-Za-z0-9 _.-]{0,24}):", text.strip())
+    return len(set(s.strip().lower() for s in speakers))
+
+
 def build_markdown_brief(r: dict) -> str:
     return (
         f"# {r['title']}\n\n"
-        f"## Summary\n{r['summary']}\n\n"
+        f"## Executive Summary\n{r['summary']}\n\n"
         f"## Action Items\n{r['action_items']}\n\n"
         f"## Key Decisions\n{r['key_decisions']}\n\n"
         f"## Open Questions\n{r['open_questions']}\n\n"
@@ -766,7 +767,92 @@ def render_live_pipeline(placeholder):
     )
 
 
-# ─── Isolated Live RAG Chat Fragment (no full-page rerun, auto-scrolls) ─────────
+def execute_pipeline(mode: str, uploaded_file=None, source_url: str = "", language: str = "english"):
+    st.session_state.pipeline_done = False
+    st.session_state.result = None
+    st.session_state.chat_history = []
+    st.session_state.pipeline_steps = {k: "pending" for k, _, _ in PIPELINE_STEPS}
+
+    progress_placeholder = st.empty()
+    temp_path = None
+
+    def update_step(key, state):
+        st.session_state.pipeline_steps[key] = state
+        render_live_pipeline(progress_placeholder)
+
+    try:
+        render_live_pipeline(progress_placeholder)
+
+        if mode == "Upload File":
+            suffix = os.path.splitext(uploaded_file.name)[1]
+            with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+                tmp.write(uploaded_file.read())
+                temp_path = tmp.name
+
+            update_step("audio", "active")
+            chunks = process_input(temp_path)
+            update_step("audio", "done")
+
+            update_step("transcript", "active")
+            transcript = transcribe_all(chunks, language)
+            update_step("transcript", "done")
+
+        elif mode == "YouTube URL":
+            update_step("audio", "done")
+            update_step("transcript", "active")
+            transcript = get_youtube_transcript(source_url.strip())
+            update_step("transcript", "done")
+
+        else:
+            update_step("audio", "done")
+            update_step("transcript", "done")
+            transcript = SAMPLE_TRANSCRIPT.strip()
+
+        update_step("title", "active")
+        title = generate_title(transcript)
+        update_step("title", "done")
+
+        update_step("summary", "active")
+        summary = summarize(transcript)
+        update_step("summary", "done")
+
+        update_step("extract", "active")
+        action_items = extract_action_items(transcript)
+        decisions = extract_key_decisions(transcript)
+        questions = extract_questions(transcript)
+        update_step("extract", "done")
+
+        update_step("rag", "active")
+        rag_chain = build_rag_chain(transcript)
+        update_step("rag", "done")
+
+        st.session_state.result = {
+            "title": title,
+            "source_label": mode,
+            "transcript": transcript,
+            "summary": summary,
+            "action_items": action_items,
+            "key_decisions": decisions,
+            "open_questions": questions,
+            "rag_chain": rag_chain,
+        }
+        st.session_state.pipeline_done = True
+        time.sleep(0.3)
+        progress_placeholder.empty()
+        st.rerun()
+
+    except Exception as e:
+        for k, _, _ in PIPELINE_STEPS:
+            if st.session_state.pipeline_steps.get(k) == "active":
+                st.session_state.pipeline_steps[k] = "pending"
+        progress_placeholder.error(f"❌ Error: {e}")
+
+    finally:
+        if temp_path and os.path.exists(temp_path):
+            os.remove(temp_path)
+
+
+# ─── Isolated Live RAG Chat Fragment (zero full-page reruns, auto-scrolls) ──────
 @st.fragment
 def render_chat_panel():
     r = st.session_state.result
@@ -774,51 +860,62 @@ def render_chat_panel():
         return
 
     msg_count = len(st.session_state.chat_history) // 2
-    st.markdown(
-        '<div class="chat-panel-header">'
-        '<div class="card-title" style="margin:0"><span class="card-icon">💬</span> Ask Meeting (RAG Chat)</div>'
-        f'<span class="badge badge-cyan">{msg_count} Q&amp;A</span>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
 
-    # Compact quick-prompt buttons (only rerun this fragment)
+    hdr_col, clr_col = st.columns([4.2, 1.3], vertical_alignment="center")
+    with hdr_col:
+        st.markdown(
+            '<div class="chat-panel-header" style="margin-bottom:0">'
+            '<div class="card-title" style="margin:0"><span class="card-icon">💬</span> Meeting Copilot</div>'
+            f'<span class="badge badge-cyan">{msg_count} Q&amp;A</span>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
+    with clr_col:
+        if st.button(
+            "🗑️ Clear",
+            key="clear_rag_chat",
+            type="secondary",
+            use_container_width=True,
+            disabled=msg_count == 0,
+        ):
+            st.session_state.chat_history = []
+            st.rerun(scope="fragment")
+
+    st.markdown("<div style='height:0.55rem'></div>", unsafe_allow_html=True)
+
     quick_prompts = [
-        "Who owns each action item?",
-        "What are the open risks or blockers?",
-        "Draft a short follow-up email.",
+        "Who owns each action item and deadline?",
+        "What are the main open risks or blockers?",
+        "Draft a concise follow-up email from this meeting.",
     ]
     pending_prompt = None
-    with st.expander("✦ Suggested Questions", expanded=len(st.session_state.chat_history) == 0):
-        for prompt in quick_prompts:
-            if st.button(f"✦  {prompt}", key=f"qp_{prompt}", type="secondary", use_container_width=True):
-                pending_prompt = prompt
 
-    # Scrollable chat box — auto-scrolls to newest message natively
-    chat_box = st.container(height=430, border=True)
+    chat_box = st.container(height=500, border=True)
     with chat_box:
-        if not st.session_state.chat_history and not pending_prompt:
+        if not st.session_state.chat_history:
             st.markdown(
-                '<div style="text-align:center;padding:4.5rem 1rem;color:var(--text-muted)">'
-                '<div style="font-size:2rem;margin-bottom:0.5rem">🧠</div>'
-                '<div style="font-family:\'Syne\',sans-serif;font-weight:700;font-size:1rem;color:var(--text)">'
-                'Chat directly with your transcript'
+                '<div style="text-align:center;padding:2.2rem 1rem 1.2rem;color:var(--text-muted)">'
+                '<div style="font-size:1.9rem;margin-bottom:0.45rem">🧠</div>'
+                '<div style="font-family:\'Syne\',sans-serif;font-weight:700;font-size:1.02rem;color:var(--text)">'
+                'Ask anything about this session'
                 '</div>'
-                '<div style="font-size:0.84rem;margin-top:0.35rem">'
-                'Pick a suggested question above or type below—answers stay pinned right here.'
+                '<div style="font-size:0.83rem;margin-top:0.3rem">'
+                'Grounded directly in your transcript. Try a starter prompt or type below:'
                 '</div>'
                 '</div>',
                 unsafe_allow_html=True,
             )
+            for prompt in quick_prompts:
+                if st.button(f"✦  {prompt}", key=f"qp_{prompt}", type="secondary", use_container_width=True):
+                    pending_prompt = prompt
         else:
             for msg in st.session_state.chat_history:
                 avatar = "👤" if msg["role"] == "user" else "🤖"
                 with st.chat_message(msg["role"], avatar=avatar):
                     st.markdown(msg["content"])
 
-    # Inline chat input (submits via Enter, reruns only this fragment)
     typed_prompt = st.chat_input(
-        "Ask about decisions, deadlines, owners…",
+        "Ask about decisions, owners, timelines…",
         key="meeting_rag_chat_input",
     )
     active_prompt = pending_prompt or typed_prompt
@@ -837,11 +934,6 @@ def render_chat_panel():
         st.session_state.chat_history.append({"role": "assistant", "content": answer})
         st.rerun(scope="fragment")
 
-    if st.session_state.chat_history:
-        if st.button("🗑️ Clear Chat", key="clear_rag_chat", type="secondary", use_container_width=True):
-            st.session_state.chat_history = []
-            st.rerun(scope="fragment")
-
 
 # ─── Sidebar ────────────────────────────────────────────────────────────────────
 with st.sidebar:
@@ -849,8 +941,8 @@ with st.sidebar:
         '<div class="sidebar-brand">'
         f'<div class="sidebar-logo">{LOGO_SVG_SM}</div>'
         '<div>'
-        '<div class="hero-title" style="font-size:1.35rem;line-height:1.1">EchoBrief AI</div>'
-        '<div style="font-family:\'JetBrains Mono\',monospace;font-size:0.64rem;color:var(--text-muted);letter-spacing:0.14em;text-transform:uppercase;margin-top:0.15rem">Meeting Intelligence</div>'
+        '<div class="brand-gradient" style="font-size:1.3rem;line-height:1.1">EchoBrief AI</div>'
+        '<div style="font-family:\'JetBrains Mono\',monospace;font-size:0.62rem;color:var(--text-muted);letter-spacing:0.14em;text-transform:uppercase;margin-top:0.15rem">Meeting Intelligence</div>'
         '</div>'
         '</div>',
         unsafe_allow_html=True,
@@ -858,7 +950,7 @@ with st.sidebar:
     st.markdown("---")
 
     st.markdown('<span class="badge badge-purple">Input Source</span>', unsafe_allow_html=True)
-    st.markdown("<div style='height:0.4rem'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:0.45rem'></div>", unsafe_allow_html=True)
 
     input_mode = st.radio(
         "Source Type",
@@ -870,7 +962,7 @@ with st.sidebar:
 
     if input_mode == "Upload File":
         uploaded_file = st.file_uploader(
-            "Upload Audio/Video",
+            "Upload Audio / Video",
             type=["mp3", "wav", "mp4", "m4a"],
         )
         language = st.selectbox("Spoken Language", ["english", "hinglish"], index=0)
@@ -878,10 +970,10 @@ with st.sidebar:
         source = st.text_input("YouTube URL", placeholder="https://youtube.com/watch?v=...")
         language = "english"
     else:
-        st.caption("Instant demo using a preloaded Q4 product launch meeting transcript.")
+        st.caption("Preloaded Q4 product launch meeting for instant testing.")
         language = "english"
 
-    st.markdown("<div style='height:0.35rem'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:0.4rem'></div>", unsafe_allow_html=True)
     run_btn = st.button("⚡ Analyse Meeting", use_container_width=True)
 
     if st.session_state.pipeline_done:
@@ -893,143 +985,72 @@ with st.sidebar:
         )
         st.markdown(sidebar_steps, unsafe_allow_html=True)
 
-# ─── Main Area Header ───────────────────────────────────────────────────────────
-st.markdown(
-    '<div class="hero-wrap">'
-    '<div class="hero-pill"><span class="hero-pill-dot"></span>AI Meeting &amp; Video Intelligence</div>'
-    '<div class="brand-row">'
-    f'<div class="brand-logo">{LOGO_SVG_LG}</div>'
-    '<div>'
-    '<div class="hero-title">EchoBrief AI</div>'
-    '<div class="hero-sub">Turn meetings, audio recordings &amp; YouTube videos into crisp briefs, action items, and live RAG Q&amp;A.</div>'
-    '</div>'
-    '</div>'
-    '</div>',
-    unsafe_allow_html=True,
-)
+    st.markdown(
+        '<div class="sidebar-footer">Audio · Video · YouTube · RAG Q&amp;A</div>',
+        unsafe_allow_html=True,
+    )
 
-# ── Run Pipeline ────────────────────────────────────────────────────────────────
+# ─── Trigger Pipeline from Sidebar ──────────────────────────────────────────────
 if run_btn:
     if input_mode == "Upload File" and uploaded_file is None:
         st.error("Please upload an audio or video file.")
     elif input_mode == "YouTube URL" and not source.strip():
         st.error("Please enter a YouTube URL.")
     else:
-        st.session_state.pipeline_done = False
-        st.session_state.result = None
-        st.session_state.chat_history = []
-        st.session_state.pipeline_steps = {k: "pending" for k, _, _ in PIPELINE_STEPS}
+        execute_pipeline(input_mode, uploaded_file=uploaded_file, source_url=source, language=language)
 
-        progress_placeholder = st.empty()
-        temp_path = None
-
-        def update_step(key, state):
-            st.session_state.pipeline_steps[key] = state
-            render_live_pipeline(progress_placeholder)
-
-        try:
-            render_live_pipeline(progress_placeholder)
-
-            if input_mode == "Upload File":
-                suffix = os.path.splitext(uploaded_file.name)[1]
-                with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
-                    tmp.write(uploaded_file.read())
-                    temp_path = tmp.name
-
-                update_step("audio", "active")
-                chunks = process_input(temp_path)
-                update_step("audio", "done")
-
-                update_step("transcript", "active")
-                transcript = transcribe_all(chunks, language)
-                update_step("transcript", "done")
-
-            elif input_mode == "YouTube URL":
-                update_step("audio", "done")
-                update_step("transcript", "active")
-                transcript = get_youtube_transcript(source.strip())
-                update_step("transcript", "done")
-
-            else:
-                update_step("audio", "done")
-                update_step("transcript", "done")
-                transcript = SAMPLE_TRANSCRIPT.strip()
-
-            update_step("title", "active")
-            title = generate_title(transcript)
-            update_step("title", "done")
-
-            update_step("summary", "active")
-            summary = summarize(transcript)
-            update_step("summary", "done")
-
-            update_step("extract", "active")
-            action_items = extract_action_items(transcript)
-            decisions    = extract_key_decisions(transcript)
-            questions    = extract_questions(transcript)
-            update_step("extract", "done")
-
-            update_step("rag", "active")
-            rag_chain = build_rag_chain(transcript)
-            update_step("rag", "done")
-
-            st.session_state.result = {
-                "title": title,
-                "transcript": transcript,
-                "summary": summary,
-                "action_items": action_items,
-                "key_decisions": decisions,
-                "open_questions": questions,
-                "rag_chain": rag_chain,
-            }
-            st.session_state.pipeline_done = True
-            time.sleep(0.35)
-            progress_placeholder.empty()
-            st.rerun()
-
-        except Exception as e:
-            for k, _, _ in PIPELINE_STEPS:
-                if st.session_state.pipeline_steps.get(k) == "active":
-                    st.session_state.pipeline_steps[k] = "pending"
-            progress_placeholder.error(f"❌ Error: {e}")
-
-        finally:
-            if temp_path and os.path.exists(temp_path):
-                os.remove(temp_path)
-
-# ── Results Split-Screen Workspace (All Directly on Main Page) ──────────────────
+# ─── Active Results Workspace ───────────────────────────────────────────────────
 if st.session_state.result:
     r = st.session_state.result
     word_count = len(r["transcript"].split())
     est_minutes = max(1, round(word_count / 145))
+    speaker_count = count_speakers(r["transcript"])
 
-    # Hero Session Banner + Export Action
-    banner_col, dl_col = st.columns([4.6, 1.4], vertical_alignment="center")
+    speaker_pill = (
+        f'<span class="meta-pill">👥 {speaker_count} speakers</span>'
+        if speaker_count > 0
+        else ""
+    )
+
+    # Compact Session Command Bar
+    banner_col, actions_col = st.columns([4.4, 1.4], vertical_alignment="center")
     with banner_col:
         st.markdown(
-            '<div class="session-banner">'
+            '<div class="session-banner" style="margin-bottom:0">'
+            '<div class="session-top-row">'
             '<span class="badge badge-purple">📌 Analysed Session</span>'
+            f'<span class="badge badge-cyan">{html.escape(r.get("source_label", "Meeting"))}</span>'
+            '</div>'
             f'<div class="session-title-text">{html.escape(str(r["title"]))}</div>'
             '<div class="meta-row">'
             f'<span class="meta-pill">📝 {word_count:,} words</span>'
             f'<span class="meta-pill">⏱️ ~{est_minutes} min spoken</span>'
+            f'{speaker_pill}'
             '<span class="meta-pill">🧠 RAG Ready</span>'
             '</div>'
             '</div>',
             unsafe_allow_html=True,
         )
 
-    with dl_col:
+    with actions_col:
         st.download_button(
-            label="⬇️ Export Brief",
+            label="⬇️ Export Brief (.md)",
             data=build_markdown_brief(r),
             file_name="meeting_brief.md",
             mime="text/markdown",
             use_container_width=True,
         )
+        if st.button("↺ New Session", type="secondary", use_container_width=True):
+            st.session_state.result = None
+            st.session_state.chat_history = []
+            st.session_state.pipeline_done = False
+            st.session_state.pipeline_steps = {}
+            st.rerun()
 
-    # Split Workspace: Left = Insights + Transcript | Right = Always-On RAG Chat
-    insights_col, chat_col = st.columns([1.35, 1.0], gap="large")
+    st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
+
+    # Split Workspace: Left = Structured Intelligence | Right = Always-On RAG Copilot
+    insights_col, chat_col = st.columns([1.4, 1.0], gap="large")
 
     with insights_col:
         st.markdown(
@@ -1079,7 +1100,7 @@ if st.session_state.result:
                 unsafe_allow_html=True,
             )
 
-        with st.expander(f"📝 Full Transcript ({word_count:,} words)", expanded=False):
+        with st.expander(f"📝 Full Transcript · {word_count:,} words", expanded=False):
             st.markdown(
                 f'<div class="transcript-box">{format_transcript_html(r["transcript"])}</div>',
                 unsafe_allow_html=True,
@@ -1088,30 +1109,47 @@ if st.session_state.result:
     with chat_col:
         render_chat_panel()
 
-# ── Empty State ─────────────────────────────────────────────────────────────────
+# ─── Landing / Empty State ──────────────────────────────────────────────────────
 else:
     st.markdown(
-        '<div class="empty-hero">'
-        f'<div class="empty-orb">{LOGO_SVG_LG}</div>'
-        '<div style="font-family:\'Syne\',sans-serif;font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:0.55rem">'
-        'Ready to Decode Your Next Meeting'
+        '<div class="landing-hero">'
+        '<div class="hero-pill"><span class="hero-pill-dot"></span>AI Meeting &amp; Video Intelligence</div>'
+        f'<div class="hero-orb">{LOGO_SVG_LG}</div>'
+        '<div class="brand-gradient hero-title-lg">EchoBrief AI</div>'
+        '<div class="hero-sub-lg">'
+        'Turn recordings, audio files &amp; YouTube videos into structured executive briefs, '
+        'tracked action items, and an interactive RAG copilot.'
         '</div>'
-        '<div style="color:var(--text-muted);font-size:0.92rem;max-width:480px;margin:0 auto;line-height:1.7">'
-        'Upload an audio or video file, paste a YouTube link, or try the '
-        '<strong style="color:var(--text)">Sample Meeting</strong> from the sidebar to see the full pipeline in action.'
-        '</div>'
-        '<div class="feature-grid">'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+
+    _, cta_col, _ = st.columns([1.4, 1.2, 1.4])
+    with cta_col:
+        if st.button("⚡ Try Sample Meeting Instantly", use_container_width=True):
+            execute_pipeline("Sample Meeting")
+
+    st.markdown(
+        '<div class="workflow-strip">'
         '<div class="card card-purple">'
-        '<div class="card-title"><span class="card-icon">🎙️</span> Smart Transcription</div>'
-        '<div class="card-content" style="font-size:0.84rem">Supports MP3, WAV, MP4, M4A, YouTube links, and English / Hinglish speech.</div>'
+        '<div class="step-num">01 · Ingest</div>'
+        '<div class="card-title" style="margin-bottom:0.55rem"><span class="card-icon">🎙️</span> Smart Transcription</div>'
+        '<div class="card-content" style="font-size:0.84rem">'
+        'Upload MP3, WAV, MP4, M4A files or paste a YouTube link with English &amp; Hinglish speech support.'
+        '</div>'
         '</div>'
         '<div class="card card-green">'
-        '<div class="card-title"><span class="card-icon">✨</span> Structured Extraction</div>'
-        '<div class="card-content" style="font-size:0.84rem">Automatically separates executive summaries, action items, decisions, and open questions.</div>'
+        '<div class="step-num">02 · Distill</div>'
+        '<div class="card-title" style="margin-bottom:0.55rem"><span class="card-icon">✨</span> Structured Brief</div>'
+        '<div class="card-content" style="font-size:0.84rem">'
+        'Automatically extracts executive summaries, owners &amp; action items, key decisions, and open questions.'
+        '</div>'
         '</div>'
         '<div class="card card-cyan">'
-        '<div class="card-title"><span class="card-icon">🧠</span> Conversational RAG</div>'
-        '<div class="card-content" style="font-size:0.84rem">Chat directly with your transcript side-by-side to verify owners, dates, or draft follow-ups.</div>'
+        '<div class="step-num">03 · Interrogate</div>'
+        '<div class="card-title" style="margin-bottom:0.55rem"><span class="card-icon">🧠</span> Side-by-Side RAG Chat</div>'
+        '<div class="card-content" style="font-size:0.84rem">'
+        'Ask grounded follow-up questions live next to your notes and export the full meeting brief as Markdown.'
         '</div>'
         '</div>'
         '</div>',
