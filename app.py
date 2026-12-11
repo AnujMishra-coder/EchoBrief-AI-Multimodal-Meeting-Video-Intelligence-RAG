@@ -32,10 +32,26 @@ PIPELINE_STEPS = [
     ("rag",        "🧠", "RAG Indexing"),
 ]
 
+LOGO_SVG_LG = (
+    '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<path d="M4 12V10M8 16V8M12 19V5M16 15V9M20 13V11" stroke="url(#ebGradLg)" stroke-width="2.4" stroke-linecap="round"/>'
+    '<defs><linearGradient id="ebGradLg" x1="4" y1="5" x2="20" y2="19" gradientUnits="userSpaceOnUse">'
+    '<stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#22d3ee"/>'
+    '</linearGradient></defs></svg>'
+)
+
+LOGO_SVG_SM = (
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<path d="M4 12V10M8 16V8M12 19V5M16 15V9M20 13V11" stroke="url(#ebGradSm)" stroke-width="2.5" stroke-linecap="round"/>'
+    '<defs><linearGradient id="ebGradSm" x1="4" y1="5" x2="20" y2="19" gradientUnits="userSpaceOnUse">'
+    '<stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#22d3ee"/>'
+    '</linearGradient></defs></svg>'
+)
+
 # ─── Page Config ────────────────────────────────────────────────────────────────
 st.set_page_config(
-    page_title="AI Video Assistant",
-    page_icon="🎬",
+    page_title="EchoBrief AI — Meeting & Video Intelligence",
+    page_icon="🎙️",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -120,7 +136,7 @@ header[data-testid="stHeader"] {
 .block-container {
     position: relative;
     z-index: 1;
-    padding-top: 2.2rem !important;
+    padding-top: 4.4rem !important;
     max-width: 1280px;
 }
 
@@ -142,16 +158,16 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: -0.02em;
 }
 
-/* ── Hero Section ── */
+/* ── Hero & Brand Lockup ── */
 .hero-wrap {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
 }
 
 .hero-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.3rem 0.75rem;
+    padding: 0.3rem 0.78rem;
     border-radius: 999px;
     background: rgba(124, 58, 237, 0.14);
     border: 1px solid rgba(167, 139, 250, 0.3);
@@ -160,7 +176,7 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--accent-glow);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.8rem;
 }
 
 .hero-pill-dot {
@@ -172,9 +188,48 @@ h1, h2, h3, h4, h5, h6 {
     animation: pulse 2s infinite;
 }
 
+.brand-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.32), rgba(6, 182, 212, 0.25));
+    border: 1px solid rgba(167, 139, 250, 0.45);
+    box-shadow: 0 0 28px rgba(124, 58, 237, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.25rem;
+}
+
+.sidebar-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.32), rgba(6, 182, 212, 0.24));
+    border: 1px solid rgba(167, 139, 250, 0.42);
+    box-shadow: 0 0 18px rgba(124, 58, 237, 0.25);
+}
+
 .hero-title {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+    font-size: clamp(2.1rem, 4.5vw, 3.3rem);
     font-weight: 800;
     line-height: 1.06;
     margin: 0;
@@ -188,7 +243,7 @@ h1, h2, h3, h4, h5, h6 {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.95rem;
     color: var(--text-muted);
-    margin-top: 0.45rem;
+    margin-top: 0.35rem;
 }
 
 /* ── Glass Cards ── */
@@ -217,7 +272,6 @@ h1, h2, h3, h4, h5, h6 {
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-/* Subtle top glow accent bars per card type */
 .card::before {
     content: '';
     position: absolute;
@@ -343,6 +397,55 @@ h1, h2, h3, h4, h5, h6 {
 .badge-green  { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
 .badge-amber  { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
 
+/* ── Stateful Workspace Pill Nav (scoped only to Workspace View) ── */
+div[role="radiogroup"][aria-label="Workspace View"] {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    background: rgba(17, 17, 27, 0.72);
+    padding: 0.38rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 1.15rem;
+}
+
+div[role="radiogroup"][aria-label="Workspace View"] > label {
+    background: transparent;
+    border-radius: 10px;
+    padding: 0.48rem 1.1rem !important;
+    margin: 0 !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+div[role="radiogroup"][aria-label="Workspace View"] > label > div:first-child {
+    display: none !important;
+}
+
+div[role="radiogroup"][aria-label="Workspace View"] > label p {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 0.86rem !important;
+    color: var(--text-muted) !important;
+    margin: 0 !important;
+}
+
+div[role="radiogroup"][aria-label="Workspace View"] > label:hover p {
+    color: #ffffff !important;
+}
+
+div[role="radiogroup"][aria-label="Workspace View"] > label:has(input:checked) {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.38), rgba(6, 182, 212, 0.26));
+    border-color: rgba(167, 139, 250, 0.4);
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+div[role="radiogroup"][aria-label="Workspace View"] > label:has(input:checked) p {
+    color: #ffffff !important;
+}
+
 /* ── Inputs & Buttons ── */
 .stTextInput > div > div > input,
 .stSelectbox > div > div {
@@ -360,7 +463,6 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22) !important;
 }
 
-/* File uploader polish */
 [data-testid="stFileUploaderDropzone"] {
     background: rgba(26, 26, 40, 0.55) !important;
     border: 1px dashed rgba(167, 139, 250, 0.35) !important;
@@ -400,12 +502,13 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--text-soft) !important;
     font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 500 !important;
-    font-size: 0.8rem !important;
+    font-size: 0.82rem !important;
     text-transform: none !important;
     letter-spacing: 0.01em !important;
     box-shadow: none !important;
     border-radius: 999px !important;
-    padding: 0.42rem 0.95rem !important;
+    padding: 0.48rem 1rem !important;
+    white-space: nowrap !important;
 }
 
 .stButton > button[kind="secondary"]:hover,
@@ -414,38 +517,6 @@ h1, h2, h3, h4, h5, h6 {
     color: #ffffff !important;
     background: rgba(124, 58, 237, 0.16) !important;
     transform: translateY(-1px) !important;
-}
-
-/* ── Tabs ── */
-.stTabs [data-baseweb="tab-list"] {
-    gap: 0.5rem;
-    background: rgba(17, 17, 27, 0.65);
-    padding: 0.35rem;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    width: fit-content;
-    margin-bottom: 1rem;
-}
-
-.stTabs [data-baseweb="tab"] {
-    border-radius: 8px !important;
-    padding: 0.45rem 1.1rem !important;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-weight: 600 !important;
-    font-size: 0.85rem !important;
-    color: var(--text-muted) !important;
-    background: transparent !important;
-    border: none !important;
-}
-
-.stTabs [aria-selected="true"] {
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(6, 182, 212, 0.25)) !important;
-    color: #ffffff !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
-
-.stTabs [data-baseweb="tab-highlight"] {
-    display: none !important;
 }
 
 /* ── Progress / Status ── */
@@ -492,7 +563,6 @@ h1, h2, h3, h4, h5, h6 {
     50%      { opacity: 0.45; transform: scale(0.85); }
 }
 
-/* Live pipeline stepper grid */
 .stepper-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -568,7 +638,6 @@ h1, h2, h3, h4, h5, h6 {
     max-height: 440px;
     overflow-y: auto;
     color: var(--text-soft);
-    white-space: pre-wrap;
     word-break: break-word;
 }
 
@@ -580,7 +649,7 @@ h1, h2, h3, h4, h5, h6 {
 /* ── Empty State Feature Grid ── */
 .empty-hero {
     text-align: center;
-    padding: 3.2rem 1.5rem 2rem;
+    padding: 2.6rem 1.5rem 2rem;
 }
 
 .empty-orb {
@@ -591,7 +660,6 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.3rem;
     background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(6, 182, 212, 0.22));
     border: 1px solid rgba(167, 139, 250, 0.4);
     box-shadow: 0 0 40px rgba(124, 58, 237, 0.28);
@@ -640,6 +708,7 @@ for key, default in {
     "processing": False,
     "pipeline_done": False,
     "pipeline_steps": {},
+    "active_view": "overview",
 }.items():
     if key not in st.session_state:
         st.session_state[key] = default
@@ -680,34 +749,25 @@ def format_card_html(text: str) -> str:
 
 
 def format_transcript_html(text: str) -> str:
-    """Highlight speaker prefixes like 'Priya:' in the transcript viewer."""
+    """Highlight speaker prefixes like 'Priya:' and keep line breaks safe in HTML."""
     escaped = html.escape(text.strip())
-    return re.sub(
+    highlighted = re.sub(
         r"(?m)^([A-Za-z][A-Za-z0-9 _.-]{0,24}:)",
         r'<span class="speaker-tag">\1</span>',
         escaped,
     )
+    return highlighted.replace("\n", "<br>")
 
 
 def build_markdown_brief(r: dict) -> str:
-    return f"""# {r['title']}
-
-## Summary
-{r['summary']}
-
-## Action Items
-{r['action_items']}
-
-## Key Decisions
-{r['key_decisions']}
-
-## Open Questions
-{r['open_questions']}
-
----
-## Full Transcript
-{r['transcript']}
-"""
+    return (
+        f"# {r['title']}\n\n"
+        f"## Summary\n{r['summary']}\n\n"
+        f"## Action Items\n{r['action_items']}\n\n"
+        f"## Key Decisions\n{r['key_decisions']}\n\n"
+        f"## Open Questions\n{r['open_questions']}\n\n"
+        f"---\n## Full Transcript\n{r['transcript']}\n"
+    )
 
 
 def render_step_bar(label: str, key: str, icon: str) -> str:
@@ -715,28 +775,28 @@ def render_step_bar(label: str, key: str, icon: str) -> str:
     dot_cls = {"active": "dot-active", "done": "dot-done"}.get(state, "dot-pending")
     bar_cls = {"active": "is-active", "done": "is-done"}.get(state, "")
     status_txt = {"active": "Running", "done": "✓", "pending": "—"}.get(state, "—")
-    return f"""
-    <div class="status-bar {bar_cls}">
-        <div class="status-left">
-            <div class="status-dot {dot_cls}"></div>
-            <span>{icon} {label}</span>
-        </div>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--text-muted)">{status_txt}</span>
-    </div>"""
+    return (
+        f'<div class="status-bar {bar_cls}">'
+        f'<div class="status-left"><div class="status-dot {dot_cls}"></div><span>{icon} {label}</span></div>'
+        f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.68rem;color:var(--text-muted)">{status_txt}</span>'
+        f'</div>'
+    )
 
 
 def render_live_pipeline(placeholder):
     cards_html = "".join(
         render_step_bar(label, key, icon) for key, icon, label in PIPELINE_STEPS
     )
-    placeholder.markdown(f"""
-    <div class="card card-purple">
-        <div class="card-header">
-            <div class="card-title"><span class="card-icon">⚡</span> Live Analysis Pipeline</div>
-            <span class="badge badge-purple">Processing</span>
-        </div>
-        <div class="stepper-grid">{cards_html}</div>
-    </div>""", unsafe_allow_html=True)
+    placeholder.markdown(
+        '<div class="card card-purple">'
+        '<div class="card-header">'
+        '<div class="card-title"><span class="card-icon">⚡</span> Live Analysis Pipeline</div>'
+        '<span class="badge badge-purple">Processing</span>'
+        '</div>'
+        f'<div class="stepper-grid">{cards_html}</div>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
 
 
 def run_chat_query(rag_chain, question: str):
@@ -749,11 +809,13 @@ def run_chat_query(rag_chain, question: str):
 # ─── Sidebar ────────────────────────────────────────────────────────────────────
 with st.sidebar:
     st.markdown(
-        '<div class="hero-title" style="font-size:1.65rem;line-height:1.1">🎬 AI Video</div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        '<div style="font-family:\'JetBrains Mono\',monospace;font-size:0.7rem;color:var(--text-muted);letter-spacing:0.15em;text-transform:uppercase;margin-top:0.25rem">Meeting Intelligence</div>',
+        '<div class="sidebar-brand">'
+        f'<div class="sidebar-logo">{LOGO_SVG_SM}</div>'
+        '<div>'
+        '<div class="hero-title" style="font-size:1.35rem;line-height:1.1">EchoBrief AI</div>'
+        '<div style="font-family:\'JetBrains Mono\',monospace;font-size:0.64rem;color:var(--text-muted);letter-spacing:0.14em;text-transform:uppercase;margin-top:0.15rem">Meeting Intelligence</div>'
+        '</div>'
+        '</div>',
         unsafe_allow_html=True,
     )
     st.markdown("---")
@@ -795,16 +857,19 @@ with st.sidebar:
         st.markdown(sidebar_steps, unsafe_allow_html=True)
 
 # ─── Main Area Header ───────────────────────────────────────────────────────────
-st.markdown("""
-<div class="hero-wrap">
-    <div class="hero-pill">
-        <span class="hero-pill-dot"></span>
-        AI Meeting Intelligence Studio
-    </div>
-    <div class="hero-title">AI Video Assistant</div>
-    <div class="hero-sub">Turn recordings & YouTube videos into crisp summaries, action items, and interactive Q&amp;A.</div>
-</div>
-""", unsafe_allow_html=True)
+st.markdown(
+    '<div class="hero-wrap">'
+    '<div class="hero-pill"><span class="hero-pill-dot"></span>AI Meeting &amp; Video Intelligence</div>'
+    '<div class="brand-row">'
+    f'<div class="brand-logo">{LOGO_SVG_LG}</div>'
+    '<div>'
+    '<div class="hero-title">EchoBrief AI</div>'
+    '<div class="hero-sub">Turn meetings, audio recordings &amp; YouTube videos into crisp briefs, action items, and RAG Q&amp;A.</div>'
+    '</div>'
+    '</div>'
+    '</div>',
+    unsafe_allow_html=True,
+)
 
 # ── Run Pipeline ────────────────────────────────────────────────────────────────
 if run_btn:
@@ -816,6 +881,7 @@ if run_btn:
         st.session_state.pipeline_done = False
         st.session_state.result = None
         st.session_state.chat_history = []
+        st.session_state.active_view = "overview"
         st.session_state.pipeline_steps = {k: "pending" for k, _, _ in PIPELINE_STEPS}
 
         progress_placeholder = st.empty()
@@ -902,80 +968,98 @@ if st.session_state.result:
     est_minutes = max(1, round(word_count / 145))
 
     # Hero Session Banner + Download Action
-    banner_col, dl_col = st.columns([5, 1.3], vertical_alignment="center")
+    banner_col, dl_col = st.columns([4.5, 1.5], vertical_alignment="center")
     with banner_col:
-        st.markdown(f"""
-        <div class="session-banner">
-            <span class="badge badge-purple">📌 Analysed Session</span>
-            <div class="session-title-text">{html.escape(str(r['title']))}</div>
-            <div class="meta-row">
-                <span class="meta-pill">📝 {word_count:,} words</span>
-                <span class="meta-pill">⏱️ ~{est_minutes} min spoken</span>
-                <span class="meta-pill">🧠 RAG Ready</span>
-            </div>
-        </div>""", unsafe_allow_html=True)
+        st.markdown(
+            '<div class="session-banner">'
+            '<span class="badge badge-purple">📌 Analysed Session</span>'
+            f'<div class="session-title-text">{html.escape(str(r["title"]))}</div>'
+            '<div class="meta-row">'
+            f'<span class="meta-pill">📝 {word_count:,} words</span>'
+            f'<span class="meta-pill">⏱️ ~{est_minutes} min spoken</span>'
+            '<span class="meta-pill">🧠 RAG Ready</span>'
+            '</div>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
 
     with dl_col:
         st.download_button(
-            label="⬇️ Export Brief (.md)",
+            label="⬇️ Export Brief",
             data=build_markdown_brief(r),
             file_name="meeting_brief.md",
             mime="text/markdown",
             use_container_width=True,
         )
 
-    # Clean Tabs for Overview, Chat, and Full Transcript
-    tab_overview, tab_chat, tab_transcript = st.tabs([
-        "✨ Insights Overview",
-        f"💬 Ask Meeting ({len(st.session_state.chat_history) // 2})",
-        "📝 Full Transcript",
-    ])
+    # Stateful Navigation Bar (stays locked on Chat after every rerun)
+    msg_count = len(st.session_state.chat_history) // 2
+    nav_labels = {
+        "overview": "✨ Insights Overview",
+        "chat": f"💬 Ask Meeting ({msg_count})",
+        "transcript": "📝 Full Transcript",
+    }
+    active_view = st.radio(
+        "Workspace View",
+        options=["overview", "chat", "transcript"],
+        format_func=lambda k: nav_labels[k],
+        horizontal=True,
+        label_visibility="collapsed",
+        key="active_view",
+    )
 
-    # ── Tab 1: Insights Bento Grid ───────────────────────────────────────────
-    with tab_overview:
-        st.markdown(f"""
-        <div class="card card-purple">
-            <div class="card-header">
-                <div class="card-title"><span class="card-icon">📋</span> Executive Summary</div>
-                <span class="badge badge-purple">Overview</span>
-            </div>
-            <div class="card-content">{format_card_html(r['summary'])}</div>
-        </div>""", unsafe_allow_html=True)
+    # ── View 1: Insights Bento Grid ──────────────────────────────────────────
+    if active_view == "overview":
+        st.markdown(
+            '<div class="card card-purple">'
+            '<div class="card-header">'
+            '<div class="card-title"><span class="card-icon">📋</span> Executive Summary</div>'
+            '<span class="badge badge-purple">Overview</span>'
+            '</div>'
+            f'<div class="card-content">{format_card_html(r["summary"])}</div>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
 
         c1, c2, c3 = st.columns(3, gap="medium")
         with c1:
-            st.markdown(f"""
-            <div class="card card-green" style="height:100%">
-                <div class="card-header">
-                    <div class="card-title"><span class="card-icon">✅</span> Action Items</div>
-                    <span class="badge badge-green">Tasks</span>
-                </div>
-                <div class="card-content">{format_card_html(r['action_items'])}</div>
-            </div>""", unsafe_allow_html=True)
+            st.markdown(
+                '<div class="card card-green" style="height:100%">'
+                '<div class="card-header">'
+                '<div class="card-title"><span class="card-icon">✅</span> Action Items</div>'
+                '<span class="badge badge-green">Tasks</span>'
+                '</div>'
+                f'<div class="card-content">{format_card_html(r["action_items"])}</div>'
+                '</div>',
+                unsafe_allow_html=True,
+            )
 
         with c2:
-            st.markdown(f"""
-            <div class="card card-amber" style="height:100%">
-                <div class="card-header">
-                    <div class="card-title"><span class="card-icon">🔑</span> Key Decisions</div>
-                    <span class="badge badge-amber">Agreed</span>
-                </div>
-                <div class="card-content">{format_card_html(r['key_decisions'])}</div>
-            </div>""", unsafe_allow_html=True)
+            st.markdown(
+                '<div class="card card-amber" style="height:100%">'
+                '<div class="card-header">'
+                '<div class="card-title"><span class="card-icon">🔑</span> Key Decisions</div>'
+                '<span class="badge badge-amber">Agreed</span>'
+                '</div>'
+                f'<div class="card-content">{format_card_html(r["key_decisions"])}</div>'
+                '</div>',
+                unsafe_allow_html=True,
+            )
 
         with c3:
-            st.markdown(f"""
-            <div class="card card-cyan" style="height:100%">
-                <div class="card-header">
-                    <div class="card-title"><span class="card-icon">❓</span> Open Questions</div>
-                    <span class="badge badge-cyan">Follow-Up</span>
-                </div>
-                <div class="card-content">{format_card_html(r['open_questions'])}</div>
-            </div>""", unsafe_allow_html=True)
+            st.markdown(
+                '<div class="card card-cyan" style="height:100%">'
+                '<div class="card-header">'
+                '<div class="card-title"><span class="card-icon">❓</span> Open Questions</div>'
+                '<span class="badge badge-cyan">Follow-Up</span>'
+                '</div>'
+                f'<div class="card-content">{format_card_html(r["open_questions"])}</div>'
+                '</div>',
+                unsafe_allow_html=True,
+            )
 
-    # ── Tab 2: Interactive RAG Chat ──────────────────────────────────────────
-    with tab_chat:
-        # Quick suggested prompt pills
+    # ── View 2: Interactive RAG Chat ─────────────────────────────────────────
+    elif active_view == "chat":
         st.markdown(
             '<div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.5rem">Quick prompts:</div>',
             unsafe_allow_html=True,
@@ -994,37 +1078,39 @@ if st.session_state.result:
 
         st.markdown("<div style='height:0.65rem'></div>", unsafe_allow_html=True)
 
-        # Chat history container
         if st.session_state.chat_history:
-            chat_html = '<div class="chat-container">'
+            chat_parts = ['<div class="chat-container">']
             for msg in st.session_state.chat_history:
                 if msg["role"] == "user":
-                    chat_html += f"""
-                    <div class="chat-msg" style="align-items:flex-end">
-                        <span class="chat-label user-label">You</span>
-                        <div class="chat-bubble user-bubble">{html.escape(msg['content'])}</div>
-                    </div>"""
+                    chat_parts.append(
+                        '<div class="chat-msg" style="align-items:flex-end">'
+                        '<span class="chat-label user-label">You</span>'
+                        f'<div class="chat-bubble user-bubble">{html.escape(msg["content"])}</div>'
+                        '</div>'
+                    )
                 else:
-                    chat_html += f"""
-                    <div class="chat-msg" style="align-items:flex-start">
-                        <span class="chat-label bot-label">🤖 Assistant</span>
-                        <div class="chat-bubble bot-bubble">{format_card_html(msg['content'])}</div>
-                    </div>"""
-            chat_html += "</div>"
-            st.markdown(chat_html, unsafe_allow_html=True)
+                    chat_parts.append(
+                        '<div class="chat-msg" style="align-items:flex-start">'
+                        '<span class="chat-label bot-label">🤖 Assistant</span>'
+                        f'<div class="chat-bubble bot-bubble">{format_card_html(msg["content"])}</div>'
+                        '</div>'
+                    )
+            chat_parts.append("</div>")
+            st.markdown("".join(chat_parts), unsafe_allow_html=True)
         else:
-            st.markdown("""
-            <div class="card" style="text-align:center;padding:2.4rem 1.5rem">
-                <div style="font-size:2.1rem;margin-bottom:0.5rem">💬</div>
-                <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text)">
-                    Ask anything about this meeting
-                </div>
-                <div style="color:var(--text-muted);font-size:0.85rem;margin-top:0.35rem">
-                    Click a quick prompt above or type your own question below.
-                </div>
-            </div>""", unsafe_allow_html=True)
+            st.markdown(
+                '<div class="card" style="text-align:center;padding:2.4rem 1.5rem">'
+                '<div style="font-size:2.1rem;margin-bottom:0.5rem">💬</div>'
+                '<div style="font-family:\'Syne\',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text)">'
+                'Ask anything about this meeting'
+                '</div>'
+                '<div style="color:var(--text-muted);font-size:0.85rem;margin-top:0.35rem">'
+                'Click a quick prompt above or type your own question below.'
+                '</div>'
+                '</div>',
+                unsafe_allow_html=True,
+            )
 
-        # Enter-to-submit chat form
         with st.form("rag_chat_form", clear_on_submit=True):
             chat_col1, chat_col2 = st.columns([5.2, 1], gap="small")
             with chat_col1:
@@ -1045,22 +1131,24 @@ if st.session_state.result:
                 st.session_state.chat_history = []
                 st.rerun()
 
-    # ── Tab 3: Full Transcript ───────────────────────────────────────────────
-    with tab_transcript:
-        st.markdown(f"""
-        <div class="card card-cyan">
-            <div class="card-header">
-                <div class="card-title"><span class="card-icon">📝</span> Full Transcript</div>
-                <span class="badge badge-cyan">{word_count:,} Words</span>
-            </div>
-            <div class="transcript-box">{format_transcript_html(r["transcript"])}</div>
-        </div>""", unsafe_allow_html=True)
+    # ── View 3: Full Transcript ──────────────────────────────────────────────
+    elif active_view == "transcript":
+        st.markdown(
+            '<div class="card card-cyan">'
+            '<div class="card-header">'
+            '<div class="card-title"><span class="card-icon">📝</span> Full Transcript</div>'
+            f'<span class="badge badge-cyan">{word_count:,} Words</span>'
+            '</div>'
+            f'<div class="transcript-box">{format_transcript_html(r["transcript"])}</div>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
 
 # ── Empty State ─────────────────────────────────────────────────────────────────
 else:
     st.markdown(
         '<div class="empty-hero">'
-        '<div class="empty-orb">🎬</div>'
+        f'<div class="empty-orb">{LOGO_SVG_LG}</div>'
         '<div style="font-family:\'Syne\',sans-serif;font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:0.55rem">'
         'Ready to Decode Your Next Meeting'
         '</div>'
