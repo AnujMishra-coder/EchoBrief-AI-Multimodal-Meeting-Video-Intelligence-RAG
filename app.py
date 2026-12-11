@@ -93,7 +93,6 @@ html, body, [class*="css"] {
     overflow-x: hidden;
 }
 
-/* Make Streamlit top bar blend seamlessly */
 header[data-testid="stHeader"] {
     background: rgba(7, 7, 13, 0.65) !important;
     backdrop-filter: blur(12px);
@@ -137,7 +136,7 @@ header[data-testid="stHeader"] {
     position: relative;
     z-index: 1;
     padding-top: 4.4rem !important;
-    max-width: 1280px;
+    max-width: 1380px;
 }
 
 /* ── Sidebar ── */
@@ -160,7 +159,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ── Hero & Brand Lockup ── */
 .hero-wrap {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.4rem;
 }
 
 .hero-pill {
@@ -229,7 +228,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-title {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+    font-size: clamp(2.1rem, 4.2vw, 3.2rem);
     font-weight: 800;
     line-height: 1.06;
     margin: 0;
@@ -241,7 +240,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-sub {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     color: var(--text-muted);
     margin-top: 0.35rem;
 }
@@ -253,7 +252,7 @@ h1, h2, h3, h4, h5, h6 {
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 1.4rem 1.5rem;
+    padding: 1.35rem 1.45rem;
     margin-bottom: 1rem;
     position: relative;
     overflow: hidden;
@@ -290,7 +289,7 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.85rem;
 }
 
 .card-title {
@@ -318,8 +317,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .card-content {
-    font-size: 0.92rem;
-    line-height: 1.72;
+    font-size: 0.9rem;
+    line-height: 1.7;
     color: var(--text-soft);
 }
 
@@ -347,24 +346,24 @@ h1, h2, h3, h4, h5, h6 {
     backdrop-filter: blur(20px);
     border: 1px solid rgba(167, 139, 250, 0.28);
     border-radius: 18px;
-    padding: 1.5rem 1.75rem;
+    padding: 1.35rem 1.65rem;
     margin-bottom: 1.25rem;
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .session-title-text {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+    font-size: clamp(1.25rem, 2.3vw, 1.75rem);
     font-weight: 700;
     color: #ffffff;
-    margin: 0.35rem 0 0.9rem 0;
+    margin: 0.35rem 0 0.85rem 0;
     line-height: 1.25;
 }
 
 .meta-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 0.55rem;
     align-items: center;
 }
 
@@ -375,7 +374,7 @@ h1, h2, h3, h4, h5, h6 {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 999px;
-    padding: 0.25rem 0.75rem;
+    padding: 0.24rem 0.72rem;
 }
 
 /* ── Badges ── */
@@ -397,53 +396,85 @@ h1, h2, h3, h4, h5, h6 {
 .badge-green  { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
 .badge-amber  { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
 
-/* ── Stateful Workspace Pill Nav (scoped only to Workspace View) ── */
-div[role="radiogroup"][aria-label="Workspace View"] {
-    display: inline-flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    background: rgba(17, 17, 27, 0.72);
-    padding: 0.38rem;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    margin-bottom: 1.15rem;
+/* ── Native Chat Panel Polish ── */
+.chat-panel-header {
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(6, 182, 212, 0.28);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-div[role="radiogroup"][aria-label="Workspace View"] > label {
-    background: transparent;
-    border-radius: 10px;
-    padding: 0.48rem 1.1rem !important;
-    margin: 0 !important;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border: 1px solid transparent;
+.chat-panel-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #06b6d4, #8b5cf6);
 }
 
-div[role="radiogroup"][aria-label="Workspace View"] > label > div:first-child {
-    display: none !important;
+/* Fixed-height scrollable chat container */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(12, 12, 21, 0.78) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    backdrop-filter: blur(16px);
 }
 
-div[role="radiogroup"][aria-label="Workspace View"] > label p {
+/* Native st.chat_message bubbles */
+[data-testid="stChatMessage"] {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    border-radius: 14px !important;
+    padding: 0.75rem 0.95rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+[data-testid="stChatMessage"] p {
+    font-size: 0.88rem !important;
+    line-height: 1.6 !important;
+    color: var(--text-soft) !important;
+}
+
+/* Inline st.chat_input */
+[data-testid="stChatInput"] {
+    background: transparent !important;
+}
+
+[data-testid="stChatInput"] > div {
+    background: var(--surface-2) !important;
+    border: 1px solid rgba(167, 139, 250, 0.3) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+[data-testid="stChatInput"] textarea {
+    color: var(--text) !important;
     font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-weight: 600 !important;
-    font-size: 0.86rem !important;
-    color: var(--text-muted) !important;
-    margin: 0 !important;
+    font-size: 0.88rem !important;
 }
 
-div[role="radiogroup"][aria-label="Workspace View"] > label:hover p {
-    color: #ffffff !important;
+/* Expander (Full Transcript) */
+[data-testid="stExpander"] {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    overflow: hidden;
 }
 
-div[role="radiogroup"][aria-label="Workspace View"] > label:has(input:checked) {
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.38), rgba(6, 182, 212, 0.26));
-    border-color: rgba(167, 139, 250, 0.4);
-    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
-
-div[role="radiogroup"][aria-label="Workspace View"] > label:has(input:checked) p {
-    color: #ffffff !important;
+[data-testid="stExpander"] summary {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-soft) !important;
+    padding: 0.9rem 1.25rem !important;
 }
 
 /* ── Inputs & Buttons ── */
@@ -470,8 +501,7 @@ div[role="radiogroup"][aria-label="Workspace View"] > label:has(input:checked) p
 }
 
 /* Primary Buttons */
-.stButton > button,
-.stFormSubmitButton > button {
+.stButton > button {
     background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #0891b2 100%) !important;
     background-size: 160% 160% !important;
     color: #ffffff !important;
@@ -487,8 +517,7 @@ div[role="radiogroup"][aria-label="Workspace View"] > label:has(input:checked) p
     box-shadow: 0 6px 20px rgba(124, 58, 237, 0.32) !important;
 }
 
-.stButton > button:hover,
-.stFormSubmitButton > button:hover {
+.stButton > button:hover {
     transform: translateY(-2px) !important;
     background-position: right center !important;
     box-shadow: 0 10px 28px rgba(124, 58, 237, 0.5) !important;
@@ -502,13 +531,13 @@ div[role="radiogroup"][aria-label="Workspace View"] > label:has(input:checked) p
     color: var(--text-soft) !important;
     font-family: 'Plus Jakarta Sans', sans-serif !important;
     font-weight: 500 !important;
-    font-size: 0.82rem !important;
+    font-size: 0.8rem !important;
     text-transform: none !important;
     letter-spacing: 0.01em !important;
     box-shadow: none !important;
-    border-radius: 999px !important;
-    padding: 0.48rem 1rem !important;
-    white-space: nowrap !important;
+    border-radius: 10px !important;
+    padding: 0.45rem 0.9rem !important;
+    text-align: left !important;
 }
 
 .stButton > button[kind="secondary"]:hover,
@@ -570,72 +599,16 @@ div[role="radiogroup"][aria-label="Workspace View"] > label:has(input:checked) p
     margin-top: 0.9rem;
 }
 
-/* ── Chat ── */
-.chat-container {
-    background: var(--surface);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.35rem;
-    max-height: 460px;
-    overflow-y: auto;
-    margin-bottom: 1rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-.chat-msg {
-    margin-bottom: 1.1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-}
-
-.chat-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.66rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.chat-bubble {
-    display: inline-block;
-    padding: 0.8rem 1.1rem;
-    border-radius: 14px;
-    font-size: 0.9rem;
-    line-height: 1.65;
-    max-width: 82%;
-}
-
-.user-label  { color: var(--accent-glow); }
-.bot-label   { color: var(--accent-2); }
-
-.user-bubble {
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(79, 70, 229, 0.22));
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    border-bottom-right-radius: 4px;
-    align-self: flex-end;
-    color: #ffffff;
-}
-
-.bot-bubble {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(6, 182, 212, 0.26);
-    border-bottom-left-radius: 4px;
-    align-self: flex-start;
-    color: var(--text-soft);
-}
-
 /* ── Transcript Box ── */
 .transcript-box {
     background: rgba(10, 10, 18, 0.8);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 1.35rem;
+    padding: 1.25rem;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     line-height: 1.85;
-    max-height: 440px;
+    max-height: 360px;
     overflow-y: auto;
     color: var(--text-soft);
     word-break: break-word;
@@ -685,11 +658,6 @@ hr {
     margin: 1.5rem 0 !important;
 }
 
-[data-testid="stForm"] {
-    border: none !important;
-    padding: 0 !important;
-}
-
 [data-testid="stMarkdownContainer"] p { color: var(--text-soft) !important; }
 label { color: var(--text-muted) !important; font-size: 0.8rem !important; }
 
@@ -708,7 +676,6 @@ for key, default in {
     "processing": False,
     "pipeline_done": False,
     "pipeline_steps": {},
-    "active_view": "overview",
 }.items():
     if key not in st.session_state:
         st.session_state[key] = default
@@ -799,11 +766,81 @@ def render_live_pipeline(placeholder):
     )
 
 
-def run_chat_query(rag_chain, question: str):
-    with st.spinner("Searching transcript & generating answer…"):
-        answer = ask_question(rag_chain, question)
-    st.session_state.chat_history.append({"role": "user", "content": question})
-    st.session_state.chat_history.append({"role": "assistant", "content": answer})
+# ─── Isolated Live RAG Chat Fragment (no full-page rerun, auto-scrolls) ─────────
+@st.fragment
+def render_chat_panel():
+    r = st.session_state.result
+    if not r:
+        return
+
+    msg_count = len(st.session_state.chat_history) // 2
+    st.markdown(
+        '<div class="chat-panel-header">'
+        '<div class="card-title" style="margin:0"><span class="card-icon">💬</span> Ask Meeting (RAG Chat)</div>'
+        f'<span class="badge badge-cyan">{msg_count} Q&amp;A</span>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+
+    # Compact quick-prompt buttons (only rerun this fragment)
+    quick_prompts = [
+        "Who owns each action item?",
+        "What are the open risks or blockers?",
+        "Draft a short follow-up email.",
+    ]
+    pending_prompt = None
+    with st.expander("✦ Suggested Questions", expanded=len(st.session_state.chat_history) == 0):
+        for prompt in quick_prompts:
+            if st.button(f"✦  {prompt}", key=f"qp_{prompt}", type="secondary", use_container_width=True):
+                pending_prompt = prompt
+
+    # Scrollable chat box — auto-scrolls to newest message natively
+    chat_box = st.container(height=430, border=True)
+    with chat_box:
+        if not st.session_state.chat_history and not pending_prompt:
+            st.markdown(
+                '<div style="text-align:center;padding:4.5rem 1rem;color:var(--text-muted)">'
+                '<div style="font-size:2rem;margin-bottom:0.5rem">🧠</div>'
+                '<div style="font-family:\'Syne\',sans-serif;font-weight:700;font-size:1rem;color:var(--text)">'
+                'Chat directly with your transcript'
+                '</div>'
+                '<div style="font-size:0.84rem;margin-top:0.35rem">'
+                'Pick a suggested question above or type below—answers stay pinned right here.'
+                '</div>'
+                '</div>',
+                unsafe_allow_html=True,
+            )
+        else:
+            for msg in st.session_state.chat_history:
+                avatar = "👤" if msg["role"] == "user" else "🤖"
+                with st.chat_message(msg["role"], avatar=avatar):
+                    st.markdown(msg["content"])
+
+    # Inline chat input (submits via Enter, reruns only this fragment)
+    typed_prompt = st.chat_input(
+        "Ask about decisions, deadlines, owners…",
+        key="meeting_rag_chat_input",
+    )
+    active_prompt = pending_prompt or typed_prompt
+
+    if active_prompt and active_prompt.strip():
+        clean_q = active_prompt.strip()
+        with chat_box:
+            with st.chat_message("user", avatar="👤"):
+                st.markdown(clean_q)
+            with st.chat_message("assistant", avatar="🤖"):
+                with st.spinner("Searching transcript…"):
+                    answer = ask_question(r["rag_chain"], clean_q)
+                st.markdown(answer)
+
+        st.session_state.chat_history.append({"role": "user", "content": clean_q})
+        st.session_state.chat_history.append({"role": "assistant", "content": answer})
+        st.rerun(scope="fragment")
+
+    if st.session_state.chat_history:
+        if st.button("🗑️ Clear Chat", key="clear_rag_chat", type="secondary", use_container_width=True):
+            st.session_state.chat_history = []
+            st.rerun(scope="fragment")
 
 
 # ─── Sidebar ────────────────────────────────────────────────────────────────────
@@ -864,7 +901,7 @@ st.markdown(
     f'<div class="brand-logo">{LOGO_SVG_LG}</div>'
     '<div>'
     '<div class="hero-title">EchoBrief AI</div>'
-    '<div class="hero-sub">Turn meetings, audio recordings &amp; YouTube videos into crisp briefs, action items, and RAG Q&amp;A.</div>'
+    '<div class="hero-sub">Turn meetings, audio recordings &amp; YouTube videos into crisp briefs, action items, and live RAG Q&amp;A.</div>'
     '</div>'
     '</div>'
     '</div>',
@@ -881,7 +918,6 @@ if run_btn:
         st.session_state.pipeline_done = False
         st.session_state.result = None
         st.session_state.chat_history = []
-        st.session_state.active_view = "overview"
         st.session_state.pipeline_steps = {k: "pending" for k, _, _ in PIPELINE_STEPS}
 
         progress_placeholder = st.empty()
@@ -961,14 +997,14 @@ if run_btn:
             if temp_path and os.path.exists(temp_path):
                 os.remove(temp_path)
 
-# ── Results Dashboard ───────────────────────────────────────────────────────────
+# ── Results Split-Screen Workspace (All Directly on Main Page) ──────────────────
 if st.session_state.result:
     r = st.session_state.result
     word_count = len(r["transcript"].split())
     est_minutes = max(1, round(word_count / 145))
 
-    # Hero Session Banner + Download Action
-    banner_col, dl_col = st.columns([4.5, 1.5], vertical_alignment="center")
+    # Hero Session Banner + Export Action
+    banner_col, dl_col = st.columns([4.6, 1.4], vertical_alignment="center")
     with banner_col:
         st.markdown(
             '<div class="session-banner">'
@@ -992,24 +1028,10 @@ if st.session_state.result:
             use_container_width=True,
         )
 
-    # Stateful Navigation Bar (stays locked on Chat after every rerun)
-    msg_count = len(st.session_state.chat_history) // 2
-    nav_labels = {
-        "overview": "✨ Insights Overview",
-        "chat": f"💬 Ask Meeting ({msg_count})",
-        "transcript": "📝 Full Transcript",
-    }
-    active_view = st.radio(
-        "Workspace View",
-        options=["overview", "chat", "transcript"],
-        format_func=lambda k: nav_labels[k],
-        horizontal=True,
-        label_visibility="collapsed",
-        key="active_view",
-    )
+    # Split Workspace: Left = Insights + Transcript | Right = Always-On RAG Chat
+    insights_col, chat_col = st.columns([1.35, 1.0], gap="large")
 
-    # ── View 1: Insights Bento Grid ──────────────────────────────────────────
-    if active_view == "overview":
+    with insights_col:
         st.markdown(
             '<div class="card card-purple">'
             '<div class="card-header">'
@@ -1021,20 +1043,19 @@ if st.session_state.result:
             unsafe_allow_html=True,
         )
 
-        c1, c2, c3 = st.columns(3, gap="medium")
-        with c1:
-            st.markdown(
-                '<div class="card card-green" style="height:100%">'
-                '<div class="card-header">'
-                '<div class="card-title"><span class="card-icon">✅</span> Action Items</div>'
-                '<span class="badge badge-green">Tasks</span>'
-                '</div>'
-                f'<div class="card-content">{format_card_html(r["action_items"])}</div>'
-                '</div>',
-                unsafe_allow_html=True,
-            )
+        st.markdown(
+            '<div class="card card-green">'
+            '<div class="card-header">'
+            '<div class="card-title"><span class="card-icon">✅</span> Action Items</div>'
+            '<span class="badge badge-green">Tasks</span>'
+            '</div>'
+            f'<div class="card-content">{format_card_html(r["action_items"])}</div>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
 
-        with c2:
+        d_col, q_col = st.columns(2, gap="medium")
+        with d_col:
             st.markdown(
                 '<div class="card card-amber" style="height:100%">'
                 '<div class="card-header">'
@@ -1046,7 +1067,7 @@ if st.session_state.result:
                 unsafe_allow_html=True,
             )
 
-        with c3:
+        with q_col:
             st.markdown(
                 '<div class="card card-cyan" style="height:100%">'
                 '<div class="card-header">'
@@ -1058,91 +1079,14 @@ if st.session_state.result:
                 unsafe_allow_html=True,
             )
 
-    # ── View 2: Interactive RAG Chat ─────────────────────────────────────────
-    elif active_view == "chat":
-        st.markdown(
-            '<div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:0.5rem">Quick prompts:</div>',
-            unsafe_allow_html=True,
-        )
-        q_cols = st.columns(3, gap="small")
-        quick_prompts = [
-            "Who is responsible for each action item?",
-            "What are the main risks or blockers?",
-            "Draft a short follow-up email from this meeting.",
-        ]
-        for col, prompt in zip(q_cols, quick_prompts):
-            with col:
-                if st.button(f"✦ {prompt}", key=f"qp_{prompt}", type="secondary", use_container_width=True):
-                    run_chat_query(r["rag_chain"], prompt)
-                    st.rerun()
-
-        st.markdown("<div style='height:0.65rem'></div>", unsafe_allow_html=True)
-
-        if st.session_state.chat_history:
-            chat_parts = ['<div class="chat-container">']
-            for msg in st.session_state.chat_history:
-                if msg["role"] == "user":
-                    chat_parts.append(
-                        '<div class="chat-msg" style="align-items:flex-end">'
-                        '<span class="chat-label user-label">You</span>'
-                        f'<div class="chat-bubble user-bubble">{html.escape(msg["content"])}</div>'
-                        '</div>'
-                    )
-                else:
-                    chat_parts.append(
-                        '<div class="chat-msg" style="align-items:flex-start">'
-                        '<span class="chat-label bot-label">🤖 Assistant</span>'
-                        f'<div class="chat-bubble bot-bubble">{format_card_html(msg["content"])}</div>'
-                        '</div>'
-                    )
-            chat_parts.append("</div>")
-            st.markdown("".join(chat_parts), unsafe_allow_html=True)
-        else:
+        with st.expander(f"📝 Full Transcript ({word_count:,} words)", expanded=False):
             st.markdown(
-                '<div class="card" style="text-align:center;padding:2.4rem 1.5rem">'
-                '<div style="font-size:2.1rem;margin-bottom:0.5rem">💬</div>'
-                '<div style="font-family:\'Syne\',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text)">'
-                'Ask anything about this meeting'
-                '</div>'
-                '<div style="color:var(--text-muted);font-size:0.85rem;margin-top:0.35rem">'
-                'Click a quick prompt above or type your own question below.'
-                '</div>'
-                '</div>',
+                f'<div class="transcript-box">{format_transcript_html(r["transcript"])}</div>',
                 unsafe_allow_html=True,
             )
 
-        with st.form("rag_chat_form", clear_on_submit=True):
-            chat_col1, chat_col2 = st.columns([5.2, 1], gap="small")
-            with chat_col1:
-                user_input = st.text_input(
-                    "Your question",
-                    placeholder="Ask about decisions, deadlines, owners…",
-                    label_visibility="collapsed",
-                )
-            with chat_col2:
-                send_btn = st.form_submit_button("Send →", use_container_width=True)
-
-        if send_btn and user_input.strip():
-            run_chat_query(r["rag_chain"], user_input.strip())
-            st.rerun()
-
-        if st.session_state.chat_history:
-            if st.button("🗑️ Clear Conversation", type="secondary"):
-                st.session_state.chat_history = []
-                st.rerun()
-
-    # ── View 3: Full Transcript ──────────────────────────────────────────────
-    elif active_view == "transcript":
-        st.markdown(
-            '<div class="card card-cyan">'
-            '<div class="card-header">'
-            '<div class="card-title"><span class="card-icon">📝</span> Full Transcript</div>'
-            f'<span class="badge badge-cyan">{word_count:,} Words</span>'
-            '</div>'
-            f'<div class="transcript-box">{format_transcript_html(r["transcript"])}</div>'
-            '</div>',
-            unsafe_allow_html=True,
-        )
+    with chat_col:
+        render_chat_panel()
 
 # ── Empty State ─────────────────────────────────────────────────────────────────
 else:
@@ -1167,7 +1111,7 @@ else:
         '</div>'
         '<div class="card card-cyan">'
         '<div class="card-title"><span class="card-icon">🧠</span> Conversational RAG</div>'
-        '<div class="card-content" style="font-size:0.84rem">Chat directly with your transcript to verify owners, dates, or draft follow-up emails.</div>'
+        '<div class="card-content" style="font-size:0.84rem">Chat directly with your transcript side-by-side to verify owners, dates, or draft follow-ups.</div>'
         '</div>'
         '</div>'
         '</div>',
