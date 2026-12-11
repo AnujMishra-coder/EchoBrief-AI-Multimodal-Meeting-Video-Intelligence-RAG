@@ -1,110 +1,124 @@
-# 🎙️ AI Meeting Assistant
+# EchoBrief AI — Multimodal Meeting & Video Intelligence
 
-An AI-powered meeting assistant built with Python that transforms audio, video, and YouTube meeting sources into structured meeting insights. It transcribes conversations, generates summaries, extracts action items and decisions, and lets users ask questions about their meeting transcripts.
+EchoBrief AI is a meeting intelligence application built with Python and Streamlit. It converts audio recordings, video files, and YouTube transcripts into structured meeting insights.
 
-**[Live Demo](https://ai-meeting-assistant-aujzpfmjehn5q8wedoifyr.streamlit.app/) · [GitHub Repository](https://github.com/AnujMishra-coder/ai-meeting-assistant)**
+It generates meeting summaries, extracts action items with owners and deadlines, identifies key decisions and open questions, and allows users to ask questions about the meeting transcript.
 
----
+**[Live Demo](https://ai-meeting-assistant-aujzpfmjehn5q8wedoifyr.streamlit.app/)**  
+**[GitHub Repository](https://github.com/AnujMishra-coder/ai-meeting-assistant)**
 
-## ✨ Features
+## Features
 
-- **Audio & Video Input:** Upload meeting recordings in MP3, WAV, MP4, and M4A formats.
-- **YouTube Transcript Retrieval:** Provide a YouTube URL to retrieve its available transcript.
-- **English Transcription:** Uses Groq's hosted Whisper model (`whisper-large-v3-turbo`).
-- **Hindi & Hinglish Support:** Uses Sarvam AI speech-to-text translation.
-- **AI-Generated Meeting Summary:** Converts transcripts into concise, structured bullet points.
-- **Action Item Extraction:** Identifies tasks, responsible owners, and deadlines when mentioned.
-- **Key Decision Extraction:** Highlights important decisions made during meetings.
-- **Open Questions:** Identifies unresolved questions and follow-up topics.
-- **Chat with Your Meeting:** Ask questions about the transcript using retrieval-augmented generation (RAG).
-- **Sample Meeting Mode:** Explore the application without uploading your own recording.
+- **Audio and Video Input:** Upload MP3, WAV, MP4, and M4A recordings.
+- **YouTube Transcript Retrieval:** Retrieve available transcripts from YouTube URLs using the FetchTranscript API.
+- **English Transcription:** Uses Groq-hosted Whisper (`whisper-large-v3-turbo`).
+- **Hindi and Hinglish Support:** Uses Sarvam AI for speech transcription and translation.
+- **Meeting Summaries:** Generate structured summaries from meeting transcripts.
+- **Action Item Extraction:** Identify tasks, owners, and deadlines when mentioned.
+- **Decision Extraction:** Identify important decisions made during meetings.
+- **Open Questions:** Extract unresolved questions and follow-up topics.
+- **Meeting Q&A:** Ask questions about the transcript using retrieval and LLM-based answer generation.
+- **Session Analytics:** Display transcript word count, estimated speaking duration, and detected speaker count.
+- **Markdown Export:** Download a meeting brief containing the title, summary, action items, decisions, open questions, and full transcript.
+- **Sample Meeting:** Explore the application using a preloaded meeting transcript.
 
-## 🖥️ Application Preview
-
-Try the live application:
-
-**[Launch AI Meeting Assistant](https://ai-meeting-assistant-aujzpfmjehn5q8wedoifyr.streamlit.app/)**
-
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Category | Technologies |
 |---|---|
-| Programming Language | Python |
-| User Interface | Streamlit |
-| LLM Integration | Groq API, GPT-OSS-120B |
-| Speech Recognition | Groq Whisper API |
+| Language | Python |
+| Interface | Streamlit |
+| LLM | Groq API, GPT-OSS-120B |
+| English Speech Recognition | Groq Whisper API |
 | Hindi/Hinglish Transcription | Sarvam AI |
-| LLM Application Framework | LangChain |
-| Retrieval & Text Processing | TF-IDF, Cosine Similarity |
+| LLM Framework | LangChain |
+| Retrieval | TF-IDF, Cosine Similarity |
 | Text Chunking | RecursiveCharacterTextSplitter |
 | Audio Processing | pydub, FFmpeg |
 | Data Processing | NumPy, scikit-learn |
-| Environment Management | python-dotenv |
 
-## ⚙️ How It Works
+**Prototype technology:** The initial retrieval prototype explored Hugging Face embeddings and ChromaDB. The current deployed implementation uses TF-IDF and cosine similarity.
 
-The application follows a multi-stage processing workflow:
+## How It Works
 
-1. **Input Processing:** The user uploads an audio/video recording, provides a YouTube URL, or selects the sample meeting.
-2. **Audio Processing:** Audio files are converted into mono, 16 kHz MP3 format and divided into smaller chunks for transcription.
-3. **Speech-to-Text:** English recordings are transcribed using Groq's Whisper API, while Hindi/Hinglish recordings use Sarvam AI.
-4. **Meeting Analysis:** LangChain pipelines and Groq's GPT-OSS-120B model generate the meeting title, summary, action items, decisions, and open questions.
-5. **Transcript Retrieval:** The transcript is divided into smaller chunks. TF-IDF converts the chunks into numerical representations, and cosine similarity retrieves the most relevant content for a user query.
-6. **Question Answering:** The retrieved transcript context is passed to the LLM to generate an answer grounded in the meeting content.
+1. **Input:** The user uploads an audio/video recording, provides a YouTube URL, or selects the sample meeting.
+2. **Audio Processing:** Uploaded audio and video are converted into mono, 16 kHz MP3 audio and divided into smaller chunks.
+3. **Transcription:** English recordings are processed using Groq's Whisper API. Hindi/Hinglish recordings use Sarvam AI.
+4. **Title Generation:** The LLM generates a short meeting title based on the transcript.
+5. **Summarization:** A map-reduce-style LangChain pipeline summarizes transcript chunks and combines them into a final summary.
+6. **Information Extraction:** Separate LLM chains extract action items, key decisions, and open questions.
+7. **Transcript Retrieval:** The transcript is split into smaller chunks. TF-IDF vectorization and cosine similarity identify relevant sections for each question.
+8. **Answer Generation:** Retrieved transcript content is passed to the LLM to generate a concise, context-grounded answer.
 
-## 🧠 Retrieval Architecture
+## Retrieval Architecture
 
-The project initially explored semantic retrieval using **Hugging Face embeddings and ChromaDB**.
+The project initially explored dense semantic retrieval using Hugging Face embeddings and ChromaDB.
 
-For the deployed version, the retrieval layer was optimized to use **TF-IDF vectorization and cosine similarity**. This reduced deployment complexity and resource requirements while retaining transcript-based question answering.
+For the deployed version, retrieval was adapted to use:
 
-The current implementation uses an in-memory TF-IDF retrieval store built separately for each meeting session.
+- Recursive text splitting with a chunk size of 500 and overlap of 50.
+- TF-IDF vectorization.
+- Cosine similarity for query-to-chunk matching.
+- Top-4 chunk retrieval.
+- An in-memory retrieval store created separately for each meeting session.
 
-## 🏗️ Project Structure
+This approach reduces deployment complexity and avoids requiring a persistent vector database for the current application.
+
+## Session Analytics
+
+The application displays:
+
+- Transcript word count.
+- Estimated speaking duration, calculated using an approximate reading/speaking rate of 145 words per minute.
+- Detected speaker count based on speaker labels in the transcript.
+
+These are transcript-derived estimates; the application does not calculate actual speaker-wise speaking time.
+
+## Project Structure
 
 ```text
 ai-meeting-assistant/
 │
 ├── core/
-│   ├── extractor.py          # Extract action items, decisions and questions
-│   ├── rag_engine.py         # Retrieval-based meeting Q&A
-│   ├── summarizer.py         # Meeting title and summary generation
-│   ├── transcriber.py        # Whisper and Sarvam transcription
-│   └── vector_store.py       # TF-IDF retrieval implementation
+│   ├── extractor.py
+│   ├── rag_engine.py
+│   ├── summarizer.py
+│   ├── transcriber.py
+│   └── vector_store.py
 │
 ├── utils/
-│   └── audio_processor.py    # Audio conversion and chunking
+│   └── audio_processor.py
 │
-├── app.py                    # Streamlit application
-├── main.py                   # Main processing pipeline
-├── requirements.txt          # Python dependencies
-└── .env                      # Environment variables (create locally)
+├── app.py
+├── main.py
+├── requirements.txt
+├── packages.txt
+└── test.py
 ```
 
-## 🚀 Installation & Setup
+## Installation
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/AnujMishra-coder/ai-meeting-assistant.git
-
 cd ai-meeting-assistant
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it:
+Windows:
 
-**Windows**
 ```bash
 venv\Scripts\activate
 ```
 
-**Linux / macOS**
+macOS/Linux:
+
 ```bash
 source venv/bin/activate
 ```
@@ -115,7 +129,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Configure API keys
+### 4. Configure environment variables
 
 Create a `.env` file in the project root:
 
@@ -125,17 +139,15 @@ SARVAM_API_KEY=your_sarvam_api_key
 FETCHTRANSCRIPT_API_KEY=your_fetchtranscript_api_key
 ```
 
-API credentials:
+Obtain credentials from:
 
-- **Groq:** https://console.groq.com/
-- **Sarvam AI:** https://dashboard.sarvam.ai/
-- **FetchTranscript:** https://fetchtranscript.com/
+- Groq: https://console.groq.com/
+- Sarvam AI: https://dashboard.sarvam.ai/
+- FetchTranscript: https://fetchtranscript.com/
 
-Keep your API keys private. Never commit your `.env` file or expose credentials in your source code.
+Keep API keys private and never commit your `.env` file.
 
 ### 5. Install FFmpeg
-
-The application uses FFmpeg through pydub for audio/video processing.
 
 Install FFmpeg and ensure it is available in your system PATH.
 
@@ -145,36 +157,26 @@ Install FFmpeg and ensure it is available in your system PATH.
 streamlit run app.py
 ```
 
-The application will open in your browser.
-
-## ☁️ Deployment
+## Deployment
 
 The application is deployed using Streamlit Community Cloud.
 
 **[Open Live Application](https://ai-meeting-assistant-aujzpfmjehn5q8wedoifyr.streamlit.app/)**
 
-For deployment, configure the required API keys through Streamlit Secrets rather than uploading your local `.env` file.
+Configure API credentials through the deployment platform's secrets management.
 
-The deployed version uses a lightweight TF-IDF retrieval implementation instead of the original ChromaDB and embedding-based prototype to better accommodate free-tier hosting constraints.
+## Future Improvements
 
-## 🔮 Future Improvements
+- Speaker diarization and speaker-wise analytics.
+- Persistent vector storage for meeting history.
+- Improved multilingual transcription.
+- Downloadable PDF and TXT reports.
+- Meeting history and action-item tracking.
+- Retrieval evaluation for longer recordings.
 
-- Add speaker diarization and speaker-wise meeting summaries.
-- Improve multilingual transcription and language selection.
-- Add downloadable meeting reports in PDF and TXT formats.
-- Explore persistent vector storage for longer meeting histories.
-- Improve retrieval quality for long and complex conversations.
-- Add meeting history and exportable action-item tracking.
-
-## 👨‍💻 Author
+## Author
 
 **Anuj Mishra**
 
-- **GitHub:** https://github.com/AnujMishra-coder
-- **LinkedIn:** https://linkedin.com/in/anujmishra2027
-
----
-
-If you find this project useful, consider giving the repository a ⭐ on GitHub.
-
-*Built with Python, LangChain, Groq, Whisper, Sarvam AI, and Streamlit.*
+- GitHub: https://github.com/AnujMishra-coder
+- LinkedIn: https://linkedin.com/in/anujmishra2027
